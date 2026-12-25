@@ -217,6 +217,12 @@ body.editing{overflow:hidden}
 #ipp .film button{flex-shrink:0}
 #ipp .film small{color:#d6d7e5}
 @media(max-width:680px){#ipp .headingRow h1{margin-bottom:0}#ipp .undoBar{margin:0 0 12px}#ipp .countBox{grid-template-columns:minmax(0,1fr) 54px;grid-template-rows:31px 31px}#ipp .film{display:grid;gap:15px}}
+#ipp .soilBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;padding:12px 0}
+#ipp .soilBar label{margin:0;display:flex;align-items:center;gap:6px;font-size:14px}
+#ipp .soilBar input{accent-color:#28755d;margin:0}
+#ipp #transparency{width:190px;height:24px;padding:0;cursor:pointer}
+#ipp #pct{font-weight:bold;font-variant-numeric:tabular-nums;color:#206452}
+@media(max-width:560px){#ipp #transparency{width:calc(100% - 65px)}}
 </style>
 <div id="ipp">
 <div class="top"><div class="topnav"><a href="https://inplastpolimer.ru/company/" target="_blank" rel="noopener">О компании</a><a href="https://inplastpolimer.ru/services/" target="_blank" rel="noopener">Услуги</a><a href="https://inplastpolimer.ru/company/docs/" target="_blank" rel="noopener">Документы</a><a href="https://inplastpolimer.ru/projects/" target="_blank" rel="noopener">Проекты</a><a href="https://inplastpolimer.ru/news/" target="_blank" rel="noopener">Новости</a><a href="https://inplastpolimer.ru/articles/dostavka/informatsiya-o-dostavke/" target="_blank" rel="noopener">Доставка</a><a href="https://inplastpolimer.ru/contacts/" target="_blank" rel="noopener">Контакты</a></div><b><a class="tel" href="tel:+73432860118">+7 (343) 286-01-18</a></b></div><header><svg viewBox="0 0 136 68" width="126" height="62" aria-label="ИПП"><path stroke="#262042" stroke-width="7" fill="none" d="M5 10V36H10L31 13H38V39 M49 39V13H83V39 M94 39V13H128V39"/><path stroke="#426da3" stroke-width="5" d="M45 4H132"/><path stroke="#af3547" stroke-width="5" d="M2 45H87"/><text y="63" x="1" font-size="8.5" textLength="130" lengthAdjust="spacingAndGlyphs">ЗАВОД «ИН ПЛАСТ ПОЛИМЕР»</text></svg>
@@ -230,7 +236,7 @@ body.editing{overflow:hidden}
 <div id="work" hidden>
 <div class="bar"><b id="siteLabel"></b><div><button id="focusPlan">⛶ На весь экран</button> <button id="undo">↶ Отменить</button> <button id="newPlan" class="link">Новый план</button></div></div>
 <div id="viewTabs" class="bar"><div class="flex"><button data-view="2" class="active">План 2D</button><button data-view="3">Сеть 3D</button><button data-view="4">Продольный профиль</button></div><div class="flex"><button id="saveVariant">Сохранить вариант</button><button id="compare">Сравнить (0)</button></div></div>
-<div id="space" hidden><div class="bar"><span>Вращайте сеть мышью или пальцем</span><div class="flex"><button id="closer">＋</button><button id="farther">−</button><button id="original">Сбросить вид</button></div></div><canvas id="orbit"></canvas><small id="spaceNote">Схема сети. Диаметры и вертикальный масштаб увеличены для наглядности.</small></div>
+<div id="space" hidden><div class="bar"><span>Вращайте сеть мышью или пальцем</span><div class="flex"><button id="closer">＋</button><button id="farther">−</button><button id="original">Сбросить вид</button></div></div><div class="soilBar"><label><input id="landOn" type="checkbox" checked> Земля</label><label for="transparency">Прозрачность</label><input id="transparency" type="range" min="0" max="100" step="5" value="65"><output id="pct" for="transparency">65%</output></div><canvas id="orbit"></canvas><small id="spaceNote">Схема сети. Диаметры и вертикальный масштаб увеличены для наглядности.</small></div>
 <div id="sectionView" hidden><div class="bar"><h2>Продольный профиль</h2><div class="flex"><label>Начало<select id="fromNode"></select></label><label>Конец<select id="toNode"></select></label></div></div><small>Кратчайший путь по трубам. Условные начальные отметки в метрах. Уклон показан в ‰ по направлению от начала к концу. Расчёт геометрический.</small><small id="dragValue">Тяните точки вверх или вниз. Зелёные меняют отметку земли, синие — лотка.</small><div id="longplot"></div><div id="levels"></div></div>
 <div id="paperTools" class="bar"><div class="flex"><button id="readyPaper">Пример подложки</button><button id="openPaper">＋ Загрузить свою</button><label><input id="sheetFit" type="checkbox" checked>На весь участок</label><input id="paperFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" hidden><select id="pdfPage" hidden></select><button id="scalePaper" hidden>Задать масштаб</button><button id="clearPaper" hidden>Убрать</button></div><small id="paperState" role="status">PDF, JPG, PNG или WebP · обработка на устройстве</small></div>
 <div class="drawing">
@@ -882,6 +888,17 @@ function calibrate(e){
 
 let netRender,netCamera,world,yaw=-.48,pitch=.68,magnify=1.28,held,aim
 const orbit=$('orbit')
+let terrain
+function showLand(){
+ const alpha=1-Number($('transparency').value)/100
+ $('pct').textContent=$('transparency').value+'%'
+ $('transparency').disabled=!$('landOn').checked
+ if(!terrain)return
+ terrain.visible=$('landOn').checked&&alpha>0
+ for(const mesh of terrain.children)mesh.material.opacity=alpha*mesh.userData.factor
+ drawOrbit()
+}
+$('landOn').onchange=$('transparency').oninput=showLand
 function orbitModel(){
  if(view!==3||!site)return
  if(!netRender){
@@ -903,12 +920,52 @@ function orbitModel(){
   let vec=b.clone().sub(a),m=shape(new T.CylinderGeometry(r,r,vec.length(),32),color,a.clone().lerp(b,.5))
   m.quaternion.setFromUnitVectors(V(0,1,0),vec.normalize());return m
  }
- let pts=[...nodes().values()].map(o=>point(o.p).y)
- let base=Math.min(-6,...pts)-2
- shape(new T.BoxGeometry(w,.65,h),0xc9d7e3,V(0,base,0))
- shape(new T.BoxGeometry(w,.1,h),0x6bbca7,V(0,0,0),.13)
- const grid=new T.GridHelper(1,20,0x87a5b6,0xabbfcb);grid.scale.set(w,1,h);grid.position.y=base+.34;world.add(grid)
- for(let x of [-w/2,w/2])for(let z of [-h/2,h/2])rod(V(x,base,z),V(x,0,z),.075,0x829bad)
+
+ const samples=[...nodes().values(),...site.objects].map(({p})=>({x:p.x,y:p.y,z:surface(p),bottom:point(p).y}))
+ const base=Math.min(-6,...samples.map(a=>a.bottom))-2
+ shape(new T.BoxGeometry(w,.65,h),0xd3ddd8,V(0,base,0))
+ const grid=new T.GridHelper(1,20,0xa0b3b0,0xbcc9c6);grid.scale.set(w,1,h);grid.position.y=base+.34;world.add(grid)
+ terrain=new T.Group();world.add(terrain)
+ // Inverse distance weighting of ground elevations, independent of invert depth.
+ function elevation(x,y){
+  let sum=0,weights=0
+  for(const a of samples){
+   const d2=(a.x-x)**2+(a.y-y)**2
+   if(d2<1e-10)return a.z
+   sum+=a.z/d2;weights+=1/d2
+  }
+  return weights?sum/weights:0
+ }
+ const axis=(side,field,n)=>{
+  let values=Array.from({length:n+1},(_,i)=>side*i/n)
+  if(samples.length<=100)values.push(...samples.map(v=>v[field]))
+  return [...new Set(values)].sort((a,b)=>a-b)
+ }
+ const xs=axis(site.w,'x',60),ys=axis(site.h,'y',36),nx=xs.length,ny=ys.length
+ const vertices=[],faces=[],sides=[],outline=[]
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+  const a=vertices.length
+  vertices.push(V(xs[i]*u-w/2,elevation(xs[i],ys[j]),ys[j]*u-h/2))
+  if(i&&j)faces.push(a-nx-1,a-1,a,a-nx-1,a,a-nx)
+ }
+ function wall(a,b){
+  const c=V(a.x,base+.33,a.z),d=V(b.x,base+.33,b.z)
+  sides.push(a,b,c,c,b,d);outline.push(a,b)
+ }
+ for(let i=1;i<nx;i++)for(let row of [0,(ny-1)*nx])wall(vertices[row+i-1],vertices[row+i])
+ for(let j=1;j<ny;j++)for(let col of [0,nx-1])wall(vertices[(j-1)*nx+col],vertices[j*nx+col])
+ function layer(points,indices,color,k,order){
+  const geo=new T.BufferGeometry().setFromPoints(points)
+  if(indices)geo.setIndex(indices)
+  geo.computeVertexNormals()
+  const mat=new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:1,transparent:true,depthWrite:false})
+  mat.forceSinglePass=true
+  const mesh=new T.Mesh(geo,mat);mesh.userData.factor=k;mesh.renderOrder=order;terrain.add(mesh)
+ }
+ layer(sides,null,0xae8961,.65,1)
+ layer(vertices,faces,0x77ae68,1,2)
+ const rim=new T.LineSegments(new T.BufferGeometry().setFromPoints(outline),new T.LineBasicMaterial({color:0x295a36,transparent:true,depthWrite:false}))
+ rim.userData.factor=1;rim.renderOrder=3;terrain.add(rim)
  const tones=[0x235ed2,0x008878,0xd39808,0xad4f38,0x414763]
  for(let {v,a,b} of site.edges){
   let A=point(a),B=point(b),r=Math.min(1.1,.29+v.d/820)
@@ -929,8 +986,8 @@ function orbitModel(){
   rod(V(x,y+.35,z),V(x,y+.6,z),r*.69,0xe29b43)
  }
  const bounds=new T.Box3().setFromObject(world);aim=bounds.getCenter(new T.Vector3())
- $('spaceNote').textContent=site.edges.length||site.objects.length?'Трубы окрашены по назначению. Диаметры, глубины и узлы показаны условно.':'На плане пока нет трасс. Начните во вкладке «План 2D».'
- drawOrbit()
+ $('spaceNote').textContent=site.edges.length||site.objects.length?'Рельеф приближённо построен по отметкам земли в узлах профиля. Диаметры и вертикальный масштаб увеличены для наглядности.':'На плане пока нет трасс. Начните во вкладке «План 2D».'
+ showLand()
 }
 function drawOrbit(){
  if(!netRender||!aim||!orbit.clientWidth)return
