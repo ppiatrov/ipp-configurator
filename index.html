@@ -128,12 +128,32 @@ footer{padding-top:12px}
 @media(max-width:1050px){#ipp .topnav{gap:12px}#ipp .down>section{grid-template-columns:1fr 1fr}}
 @media(max-width:880px){#ipp .topnav{display:none}#ipp .down{padding:18px}#ipp .down>section{grid-template-columns:1fr 1fr}#ipp .top{justify-content:flex-end}}
 @media(max-width:550px){#ipp .down>section{grid-template-columns:1fr}}
+#ipp .headingRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#ipp .undoBar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#ipp .undoBar button{padding:9px 13px;font-size:14px}
+#ipp .undoBar span{font-size:12px;color:#607087;margin-left:6px}
+#ipp .countBox{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:25px 25px;align-items:stretch;margin-top:8px}
+#ipp .countBox input,#ipp .countBox b{margin:0;grid-row:1/3;height:100%;border-radius:4px 0 0 4px;min-width:0}
+#ipp .countBox button{padding:0;min-height:0;border-left:0;border-radius:0 4px 0 0;font:12px Arial;color:#2d4d7d;background:#f2f5f9}
+#ipp .countBox button:last-child{border-top:0;border-radius:0 0 4px 0}
+#ipp .countBox button:hover{background:#dce7f7}
+#ipp .countBox button:active{background:#c9dafa}
+#ipp .item .countBox{max-width:175px;margin:10px 0}
+#ipp .countBox b{display:flex;align-items:center;padding:0 12px;border:1px solid #dfe4eb}
+#ipp .addActions{display:grid;gap:8px;margin-top:16px}
+#ipp .addActions button{width:100%;min-height:48px;line-height:1.35;white-space:normal;padding:11px 8px}
+#ipp #added{font-size:13px;font-weight:600;color:#116c56;line-height:1.5}
+#ipp #added:empty{display:none}
+#ipp .film .filmNote{font-size:14px;margin:5px 0;color:#e9ecf7;line-height:1.55}
+#ipp .film button{flex-shrink:0}
+#ipp .film small{color:#d6d7e5}
+@media(max-width:680px){#ipp .headingRow h1{margin-bottom:0}#ipp .undoBar{margin:0 0 12px}#ipp .countBox{grid-template-columns:minmax(0,1fr) 54px;grid-template-rows:31px 31px}#ipp .film{display:grid;gap:15px}}
 </style>
 <div id="ipp">
 <div class="top"><div class="topnav"><a href="https://inplastpolimer.ru/company/" target="_blank" rel="noopener">О компании</a><a href="https://inplastpolimer.ru/services/" target="_blank" rel="noopener">Услуги</a><a href="https://inplastpolimer.ru/company/docs/" target="_blank" rel="noopener">Документы</a><a href="https://inplastpolimer.ru/projects/" target="_blank" rel="noopener">Проекты</a><a href="https://inplastpolimer.ru/news/" target="_blank" rel="noopener">Новости</a><a href="https://inplastpolimer.ru/articles/dostavka/informatsiya-o-dostavke/" target="_blank" rel="noopener">Доставка</a><a href="https://inplastpolimer.ru/contacts/" target="_blank" rel="noopener">Контакты</a></div><b><a class="tel" href="tel:+73432860118">+7 (343) 286-01-18</a></b></div><header><svg viewBox="0 0 136 68" width="126" height="62" aria-label="ИПП"><path stroke="#262042" stroke-width="7" fill="none" d="M5 10V36H10L31 13H38V39 M49 39V13H83V39 M94 39V13H128V39"/><path stroke="#426da3" stroke-width="5" d="M45 4H132"/><path stroke="#af3547" stroke-width="5" d="M2 45H87"/><text y="63" x="1" font-size="8.5" textLength="130" lengthAdjust="spacingAndGlyphs">ЗАВОД «ИН ПЛАСТ ПОЛИМЕР»</text></svg>
 <nav><a href="https://inplastpolimer.ru/product/" target="_blank" rel="noopener">Каталог</a><a href="https://inplastpolimer.ru/product/kolodtsy/" target="_blank" rel="noopener">Колодцы</a><a href="https://inplastpolimer.ru/product/rezervuary/" target="_blank" rel="noopener">Резервуары</a><a href="https://inplastpolimer.ru/product/truby-napornye-pnd-dlya-vodosnabzheniya/" target="_blank" rel="noopener">Трубы ПНД</a></nav>
 <button class="primary" id="basket">Моя заявка (0)</button></header>
-<main><h1 id="heading">Конфигуратор изделий</h1>
+<main><div class="headingRow"><h1 id="heading">Конфигуратор изделий</h1><div class="undoBar"><button id="previous" disabled>← Назад</button><button id="undoProduct" disabled title="Отменить последнее изменение">↶ Отменить<span>Ctrl+Z</span></button></div></div>
 <div class="crumb"><a class="switch" href="./versions/">Выбор версии ↗</a>　·　<a href="https://inplastpolimer.ru/">Главная</a>　—　Продукты　—　Расчёт заявки</div>
 <section id="editor"><div class="tabs" id="tabs"></div><section id="plan" hidden>
 <div class="intro"><h2>План участка</h2>Задайте размеры участка, проложите трубы и получите спецификацию.</div>
@@ -155,7 +175,7 @@ footer{padding-top:12px}
 <div class="grid edit"><div class="panel"><div id="fields"></div><div id="err" role="alert"></div></div>
 <div class="left"><div class="view" id="view"><canvas id="cv" tabindex="0" aria-label="3D-модель. Вращение стрелками"></canvas><div class="tag">◇　3D-МОДЕЛЬ</div>
 <div class="tools"><button id="plus" title="Приблизить">+</button><button id="minus" title="Отдалить">−</button><button id="home" title="Исходный вид">↺</button><button id="spin" title="Автовращение">▷</button><button id="full" title="На весь экран">⛶</button></div><div class="dims" id="dims"></div><div class="hint">↔　Потяните, чтобы повернуть модель</div></div></div>
-<div class="panel"><h2>Результаты</h2><div id="results"></div><hr><div class="bar"><div><small>Стоимость позиции</small><br><strong id="cost" aria-live="polite"></strong></div><button class="primary" id="add">В заявку　→</button></div><p class="muted">Демо-цены без доставки и монтажа. Комплектацию и размеры уточнит инженер.</p><button class="link" id="cancel" hidden>Вернуться без изменений</button></div></div><div id="filesBelow"></div></section>
+<div class="panel"><h2>Результаты</h2><div id="results"></div><hr><div class="bar"><div><small>Стоимость позиции</small><br><strong id="cost" aria-live="polite"></strong></div></div><div class="addActions"><button class="primary" id="add">Добавить в заявку</button><button id="goOrder">Добавить и перейти к заявке →</button><div role="status" id="added"></div></div><p class="muted">Демо-цены без доставки и монтажа. Комплектацию и размеры уточнит инженер.</p><button class="link" id="cancel" hidden>Вернуться без изменений</button></div></div><div id="filesBelow"></div></section>
 <section id="order" hidden><div class="grid"><div class="panel"><h2>Состав заявки</h2><button class="link" id="backPlan">Открыть план участка →</button><div id="lines"></div><div class="bar"><button class="link" id="more">＋ Ещё изделие</button><button class="link" id="pipe">＋ Добавить трубу</button></div><hr><div class="bar"><b>Итого по демо-прайсу</b><strong id="total"></strong></div><p class="muted">Без доставки и монтажа</p></div>
 <form class="panel" id="contact"><h2>Контакты для расчёта</h2><label>Имя *<input required pattern=".*\S.*" name="person" autocomplete="name"></label><label>Как с вами связаться?<select id="method"><option>Телефон</option><option>Электронная почта</option></select></label><label id="tel">Телефон *<input type="tel" name="phone" placeholder="+7 999 123 45 67" required></label><label id="mail" hidden>Электронная почта *<input type="email" name="email"></label><label>Компания<input name="company"></label><label>Город доставки<input name="city"></label><label>Комментарий<textarea name="note" rows="3" placeholder="Например, укажите отметки лотков или условия монтажа"></textarea></label><div id="filesForm"></div><button class="primary" id="preview">Сформировать заявку →</button><p class="muted">Локальное демо. Контакты никому не отправляются.</p></form></div></section></main>
 <footer class="bar"><small id="status">Демонстрационный прайс · ₽</small><button class="link" id="pricing">Настроить цены</button></footer>
@@ -360,7 +380,7 @@ function detail(v){
 function total(){return cart.reduce((a,b)=>a+calc(b).sum,0)}
 function list(){
  $('basket').textContent='Моя заявка ('+cart.length+')'
- $('lines').innerHTML=cart.map((v,i)=>`<div class="item"><div class="bar"><b>${v.plan?"План · ":""}${i+1}. ${names[v.t][v.kind]} × ${v.qty}</b><b>${rub(calc(v).sum)}</b></div><p class="muted">${detail(v)}</p><button class="link" data-edit="${i}">Изменить</button><button class="link" data-copy="${i}">Дублировать</button><button class="link" data-del="${i}">Убрать</button></div>`).join('')||'<p>Здесь появятся сохранённые изделия.</p>'
+ $('lines').innerHTML=cart.map((v,i)=>`<div class="item"><div class="bar"><b>${v.plan?"План · ":""}${i+1}. ${names[v.t][v.kind]}${v.t===2?'':' × '+v.qty}</b><b>${rub(calc(v).sum)}</b></div><p class="muted">${detail(v)}</p>${v.plan?'':stepMarkup(v.t===2?'len':'qty',v.t===2?v.len:v.qty,i)}<button class="link" data-edit="${i}">Изменить</button><button class="link" data-copy="${i}">Дублировать</button><button class="link" data-del="${i}">Убрать</button></div>`).join('')||'<p>Здесь появятся сохранённые изделия.</p>'
  document.querySelectorAll('[data-edit]').forEach((b,i)=>{if(cart[i].plan){b.parentNode.querySelectorAll('button').forEach(x=>x.remove());b.remove()}})
  $('preview').disabled=!cart.length&&!attached.length;$('total').textContent=!cart.length&&attached.length?'По проекту':rub(total())
 }
@@ -375,7 +395,7 @@ $('lines').onclick=e=>{
  if('copy' in d){cart.splice(+d.copy+1,0,structuredClone(cart[d.copy]));list()}
  if('del' in d){cart.splice(+d.del,1);list()}
 }
-$('add').onclick=()=>{if(!valid())return;cart[edit<0?cart.length:edit]=structuredClone(s);edit=-1;s=fresh(0);tab=0;show(true)}
+
 $('basket').onclick=$('cancel').onclick=()=>{edit=-1;show(true)}
 $('more').onclick=()=>{tab=0;reset();show(false)}
 $('pipe').onclick=()=>{s=fresh(2);tab=0;reset();show(false)}
@@ -545,7 +565,7 @@ function paint(){
  $('breakdown').innerHTML=items.map(v=>'<div class="bar"><span>'+names[v.t][v.kind]+' · Ø '+v.d+' мм · '+(v.t===2?series[v.kind][v.grade]+' · '+v.len+' м':v.h+' мм × '+v.qty+' шт.')+'</span><b>'+rub(calc(v).sum)+'</b></div>').join('')+'<small>Оранжевым отмечены предложенные колодцы ('+eq.filter(o=>o.auto).length+'). Они включены в расчёт. Пересечение без общей точки не соединяет линии.</small>'
  $('applyPlan').disabled=!items.length&&!cart.some(v=>v.plan)
 }
-function applyPlan(){
+function applyPlan(){changes.length=0;
  anchor=null;paint()
  cart=[...cart.filter(v=>!v.plan),...networkItems()]
  savedMap=$('map').outerHTML.replace('<svg ','<svg width="960" height="520" ')
@@ -578,7 +598,7 @@ function uploadBox(el,first){
  drop.ondrop=e=>{e.preventDefault();drop.ondragleave();append(e.dataTransfer.files)}
  if(first)el.querySelector('.next').onclick=()=>{
   if(planning&&networkItems().length){applyPlan();return}
-  if(!planning){$('add').click();return}
+  if(!planning){$('goOrder').click();return}
   show(true)
  }
 }
@@ -628,11 +648,13 @@ function fresh(t,kind=0){
  let ports=[{d:200,y:1500,a:270},{d:200,y:1500,a:90}]
  if(!t&&kind===1)ports.push({d:160,y:1200,a:180})
  if(!t&&kind===4)ports.forEach(p=>p.d=110)
- return {t,kind,d:[1200,1800,kind===4?600:kind?200:160][t],h:[1800,kind?2400:3600,1000][t],nh:400,neck:800,cut:true,ladder:t===0,tray:t===0&&kind===3,special:!t&&[2,4].includes(kind),qty:1,len:12,grade:0,ports:t===2?[]:ports}
+ return {t,kind,d:[1200,1800,kind===4?600:kind?200:160][t],h:[1800,kind?2400:3600,1000][t],nh:400,neck:800,cut:true,ladder:t===0,tray:t===0&&kind===3,special:!t&&[2,4].includes(kind),qty:1,len:10,grade:0,ports:t===2?[]:ports}
 }
 let s=fresh(0),tab=0
 function select(label,k,options,v=s[k],indexed=false){return `<label>${label}<select data-k="${k}">${options.map((a,i)=>`<option value="${indexed?i:a}" ${v===(indexed?i:a)?'selected':''}>${a}</option>`).join('')}</select></label>`}
-function input(label,k,v=s[k]){return `<label>${label}<input inputmode="decimal" data-k="${k}" value="${String(v).replace(/[^0-9.,]/g,'')}"></label>`}
+function input(label,k,v=s[k]){
+ if(['qty','len'].includes(k))return '<div class="stepLabel"><label for="countInput">'+label+'</label>'+stepMarkup(k,v).replace('<input ','<input id="countInput" ')+'</div>'
+ return `<label>${label}<input inputmode="decimal" data-k="${k}" value="${String(v).replace(/[^0-9.,]/g,'')}"></label>`}
 function check(label,k){return `<label><input type="checkbox" data-k="${k}" ${s[k]?'checked':''}>${label}</label>`}
 function guide(v){
  if(v.t===0)return ''
@@ -694,8 +716,8 @@ function valid(){
  $('err').textContent=message;return !message
 }
 function update(){
- if(!valid()){$('cost').textContent='—';$('results').textContent='Проверьте параметры';$('add').disabled=true;cv.style.opacity=.15;svg.innerHTML='';current=null;$('dims').textContent='Размеры не заданы';return}
- cv.style.opacity=1;$('add').disabled=false
+ if(!valid()){$('cost').textContent='—';$('results').textContent='Проверьте параметры';$('add').disabled=true;refreshActions();cv.style.opacity=.15;svg.innerHTML='';current=null;$('dims').textContent='Размеры не заданы';return}
+ cv.style.opacity=1;$('add').disabled=false;refreshActions()
  let {t,d,h,kind}=s,c=calc(s)
  $('cost').textContent=rub(c.sum)
  let row=(a,b)=>'<div class="bar"><span>'+a+'</span><b>'+b+'</b></div>'
@@ -704,7 +726,129 @@ function update(){
  $('dims').textContent='Ø '+d+' мм　·　'+(t===2?s.len+' м':h+' мм')
  current=s;model(s)
 }
+
+const changes=[],routes=[],session=Date.now()
+let savedRow=null,typing=null,routeIndex=-1,restoring=false
+const actions=$('filesBelow').querySelector('.next')
+function refreshActions(){
+ const saved=edit<0&&savedRow&&cart.includes(savedRow)&&JSON.stringify(savedRow)===JSON.stringify(s)
+ $('add').textContent=edit<0?'Добавить в заявку':'Сохранить изменения'
+ $('goOrder').textContent=saved?'Перейти к заявке →':edit<0?'Добавить и перейти к заявке →':'Сохранить и перейти к заявке →'
+ actions.textContent=planning?'К расчёту заявки →':$('goOrder').textContent
+ $('added').textContent=saved?'✓ Добавлено · '+(s.t===2?s.len+' м':s.qty+' шт.')+' · В заявке позиций — '+cart.length:''
+ $('goOrder').disabled=$('add').disabled
+ onlyFiles.hidden=!attached.length||!!cart.length||edit>=0||planning
+ $('undoProduct').disabled=!changes.length
+ $('undoProduct').hidden=planning
+ return !!saved
+}
+function page(){
+ return $('offer')&&!$('offer').hidden?'quote':!$('order').hidden?'order':planning?'plan':edit>=0?'edit'+edit:'type'+s.t
+}
+function screenState(){return {page:page(),s:structuredClone(s),tab,edit,row:cart[edit],scroll:scrollY}}
+function track(){
+ if(restoring)return
+ const prev=routes[routeIndex],now=screenState()
+ if(!prev||prev.page!==now.page){
+  routes.splice(++routeIndex);routes.push(now)
+  history[prev?'pushState':'replaceState']({session,routeIndex},'',now.page==='plan'?'#plan':location.pathname+location.search)
+ }else routes[routeIndex]=now
+ $('previous').disabled=routeIndex<1
+ refreshActions()
+}
+function restoreScreen(x){
+ if($('leave')&&page()==='quote')$('leave').click()
+ if(typeof exitBig==='function')exitBig()
+ s=structuredClone(x.s);tab=x.tab;edit=x.row?cart.indexOf(x.row):-1
+ show(x.page==='order'||x.page==='quote')
+ if(x.page==='plan')planningMode(true)
+ if(x.page==='quote'&&cart.length)$('quote').click()
+ refreshActions();window.scrollTo(0,x.scroll)
+}
+window.addEventListener('popstate',e=>{
+ if(e.state?.session!==session)return
+ if($('modal').open)$('modal').close()
+ restoring=true;typing=null
+ try{routeIndex=e.state.routeIndex;restoreScreen(routes[routeIndex]);$('previous').disabled=routeIndex<1}
+ finally{restoring=false}
+})
+$('previous').onclick=()=>{if(routeIndex>0)history.back()}
+function recordChange(cartChange=false){
+ changes.push({before:screenState(),rows:cartChange?cart.slice():null,savedRow})
+ if(changes.length>100)changes.shift()
+ $('undoProduct').disabled=false
+}
+function undoProduct(){
+ if(planning){$('undo').click();return}
+ let x=changes.pop();if(!x)return
+ typing=null
+ if(x.rows){cart=x.rows;list()}
+ savedRow=x.savedRow
+ restoring=true
+ try{restoreScreen(x.before)}finally{restoring=false}
+ track()
+}
+$('undoProduct').onclick=undoProduct
+function commitItem(go){
+ if(!valid())return
+ if(!(go&&refreshActions())){
+  recordChange(true)
+  savedRow=structuredClone(s);cart[edit<0?cart.length:edit]=savedRow
+  edit=-1;list();render();refreshActions()
+ }
+ if(go)show(true)
+}
+$('add').onclick=()=>commitItem(false)
+$('goOrder').onclick=()=>commitItem(true)
+function stepMarkup(key,value,index){
+ const length=key==='len',unit=length?'м':'шт.',step=length?5:1
+ let control=index==null?'<input aria-label="'+(length?'Общая длина, м':'Количество, шт.')+'" inputmode="'+(length?'decimal':'numeric')+'" data-k="'+key+'" value="'+String(value).replace(/[^0-9.,]/g,'')+'">':'<b>'+value+' '+unit+'</b>'
+ return '<div class="countBox" data-index="'+(index??'')+'" data-field="'+key+'">'+control+'<button type="button" data-sign="1" aria-label="Увеличить на '+step+' '+unit+'">▲</button><button type="button" data-sign="-1" aria-label="Уменьшить на '+step+' '+unit+'">▼</button></div>'
+}
+function adjust(box,sign){
+ const k=box.dataset.field,inCart=box.dataset.index!=='',i=+box.dataset.index,v=inCart?cart[i]:s
+ if(!v||v.plan)return
+ const len=k==='len',old=num(v[k]),delta=sign*(len?5:1)
+ if(sign<0&&old>0&&old<=-delta)return
+ let next=Number.isFinite(old)&&old>0?round(old+delta):len?5:1
+ next=Math.min(len?100000:999,Math.max(len ? 0.01 : 1,next))
+ if(next===old)return
+ recordChange(inCart);typing=null
+ if(inCart){cart[i]={...v,[k]:next};list();return}
+ s[k]=next;box.querySelector('input').value=next;update()
+}
+$('ipp').addEventListener('input',e=>{
+ const el=e.target
+ if(!el.closest('#fields')||!el.dataset.k)return
+ const group=el.tagName==='INPUT'&&el.type==='text'
+ if(!group||typing!==el)recordChange()
+ typing=group?el:null
+},true)
+$('fields').addEventListener('focusout',()=>typing=null)
+$('ipp').addEventListener('input',e=>{if(e.target.closest('#fields'))track()})
+$('ipp').addEventListener('click',e=>{
+ if(restoring)return
+ if(routes[routeIndex])routes[routeIndex].scroll=scrollY
+ let b=e.target.closest('button');if(!b)return
+ if(b.matches('[data-sign]'))adjust(b.closest('.countBox'),+b.dataset.sign)
+ if(b.matches('[data-family],#extra,[data-remove]'))recordChange()
+ if(b.matches('[data-copy],[data-del]'))recordChange(true)
+},true)
+document.addEventListener('click',e=>{
+ if(!restoring&&e.target.closest('button')&&e.target.id!=='previous')track()
+})
+document.addEventListener('keydown',e=>{
+ if($('modal').open||page()==='quote')return
+ if(e.target.matches('#fields .countBox input')&&['ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();adjust(e.target.closest('.countBox'),e.key==='ArrowUp'?1:-1);track();return
+ }
+ if(e.repeat||e.shiftKey||e.altKey||!(e.ctrlKey||e.metaKey)||e.code!=='KeyZ')return
+ if(e.target.matches('input,textarea,[contenteditable=true]')&&!e.target.closest('#fields'))return
+ if(planning||changes.length){e.preventDefault();undoProduct()}
+})
+
 render();list()
+ track()
  })()</script><!--The MIT License
 
 Copyright © 2010-2023 three.js authors
