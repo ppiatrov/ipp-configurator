@@ -146,10 +146,60 @@ footer{padding-top:12px}
 @media(max-width:720px){#viewTabs,#paperTools,#space,#sectionView{padding:10px}#ipp #space canvas,#ipp #map{height:330px}#ipp #viewTabs button{font-size:12px;padding:8px}#ipp #space .bar{gap:4px}#ipp #levels input{width:86px}#ipp #paperTools .flex{max-width:100%}#ipp #offer table{font-size:12px}#ipp #offer td{white-space:normal;overflow-wrap:anywhere}}
 @media print{@page{size:A4;margin:13mm}body.printOffer{background:white!important}body.printOffer #ipp{padding:0}body.printOffer #ipp>*:not(#offer){display:none!important}body.printOffer #ipp #offer,body.printOffer #ipp #offer *{visibility:visible!important;print-color-adjust:exact}body.printOffer #ipp #offer{position:static;max-width:none;display:block!important}body.printOffer #ipp #offer button{display:none!important}body.printOffer #ipp #offer td{font-size:12px}body.printOffer #ipp #offer h2{break-after:avoid}}
 @media print{#ipp #offer .newSheet{break-before:page;margin-top:0}#ipp #offer td:nth-last-child(-n+3){white-space:nowrap}#ipp #offer .scroll{overflow:visible}#ipp #offer img{max-height:274px}}
+#ipp .topnav{display:flex;gap:25px;align-items:center}
+#ipp .down{margin-top:24px;padding:34px;background:#f6f7f9;font-size:14px;line-height:1.55;border-top:1px solid #e6e8ed}
+#ipp .down>section{display:grid;grid-template-columns:1fr 1.15fr .9fr 1.35fr;gap:24px}
+#ipp .down section a{display:block;color:#434556;margin-top:8px}
+#ipp .down a:hover,#ipp .topnav a:hover{color:#345fa7;text-decoration:underline}
+#ipp .down b{color:#262042;font-size:16px}
+#ipp .down small{display:block;margin:10px 0}
+#ipp .down .tel{font-size:18px;font-weight:bold}
+#ipp .topnav>a{white-space:nowrap}
+#ipp .down address{font-style:normal;margin:14px 0}
+#ipp #basket{white-space:nowrap}
+@media(max-width:1050px){#ipp .topnav{gap:12px}#ipp .down>section{grid-template-columns:1fr 1fr}}
+@media(max-width:880px){#ipp .topnav{display:none}#ipp .down{padding:18px}#ipp .down>section{grid-template-columns:1fr 1fr}#ipp .top{justify-content:flex-end}}
+@media(max-width:550px){#ipp .down>section{grid-template-columns:1fr}}
+#ipp:has(#work:not([hidden])){max-width:1850px;padding-inline:clamp(12px,2vw,40px)}
+#ipp #work .drawing{grid-template-columns:258px minmax(0,1fr)}
+#ipp #work .board{padding:8px 12px;min-width:0}
+#ipp #stage{width:100%;height:clamp(460px,62vh,900px);overflow:auto;background:#e8eff6;overscroll-behavior:contain}
+#ipp #stage #map{height:100%;width:100%;max-width:none;display:block}
+#ipp #stageTools{gap:6px;justify-content:flex-end}
+#ipp #stageTools button{padding:5px 12px}
+#ipp #stageTools small{margin-right:auto}
+#ipp #plan.big{position:fixed;inset:0;overflow:auto;z-index:1000;background:white;max-width:none}
+body.editing{overflow:hidden}
+#ipp .big .intro{display:none}
+#ipp .big #stage{height:calc(100dvh - 255px);min-height:470px}
+#ipp .big #work>.bar{position:sticky;top:0;background:white;z-index:5}
+#ipp #longplot svg{min-width:800px}
+#ipp #longplot [data-node]{cursor:ns-resize;touch-action:none}
+#ipp #longplot [data-node]:hover{stroke:#df922e;stroke-width:3}
+#ipp #longplot text{pointer-events:none}
+#ipp #dragValue{display:block;color:#2c5386;padding:10px 0;font-weight:600}
+#ipp #paperTools label{margin:0;font-size:13px}
+#ipp .bill{padding:25px 0;color:#1b2334;font:14px/1.5 Arial,sans-serif}
+#ipp .bill .letter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}
+#ipp .stamp{color:#a12739;font-size:12px;border:1px solid;padding:5px 9px}
+#ipp .requisites{border-bottom:2px solid #262042;padding-bottom:12px;font-size:13px}
+#ipp #billtitle{font-size:22px;letter-spacing:0;margin:20px 0 12px}
+#ipp .bill dl{display:grid;grid-template-columns:138px 1fr;margin:12px 0 22px;gap:5px}
+#ipp .bill dt{font-weight:bold}#ipp .bill dd{margin:0;overflow-wrap:anywhere}
+#ipp #offer .bill :is(th,td){border:1px solid #414958;padding:7px;vertical-align:middle;white-space:normal;text-align:left;color:#1c2335}
+#ipp #offer .bill th{background:#edf1f7;font-weight:bold}
+#ipp #offer .bill td:nth-child(n+4),#ipp #offer .bill th:nth-child(n+4){text-align:right;white-space:nowrap}
+#ipp .billend{break-inside:avoid}
+#ipp .billend b{font-size:18px}
+#ipp .billend p{font-size:13px}
+#ipp .annex{margin-top:30px;border-top:2px solid #262042;break-before:page}
+#ipp #offer .annex img{max-height:380px}
+@media print{#ipp #offer .bill{padding:0;font-size:12px}#ipp #offer .bill :is(th,td){font-size:11px;padding:5px}#ipp #offer .bill dl{grid-template-columns:120px 1fr}#ipp #offer .billend p{font-size:11px}#ipp #offer .annex{margin:0}#ipp #offer .annex img{max-height:340px}}
+@media(max-width:960px){#ipp #work .drawing{display:block}#ipp #stage{height:440px}#ipp #work .drawing>.panel{display:grid;grid-template-columns:1fr 1fr;gap:10px}#ipp #work #params,#ipp #modes{grid-column:1/-1}#ipp #work #params{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}#ipp #work #params label:first-child{grid-column:auto}#ipp #work .drawing label{margin-bottom:0}#ipp #work .drawing small{grid-column:1/-1}}
+@media(max-width:540px){#ipp #work #params{grid-template-columns:1fr 1fr}#ipp #work #params label:first-child{grid-column:1/-1}#ipp #stage{height:300px}#ipp .bill dl{grid-template-columns:1fr}#ipp .big #stage{min-height:310px}}
 </style>
 <div id="ipp">
-<div class="top"><div>О компании　　 Услуги　　 Документы　　 Проекты　　 Новости　　 Доставка　　 Контакты</div><b>+7 343 286-01-18</b></div>
-<header><svg viewBox="0 0 136 68" width="126" height="62" aria-label="ИПП"><path stroke="#262042" stroke-width="7" fill="none" d="M5 10V36H10L31 13H38V39 M49 39V13H83V39 M94 39V13H128V39"/><path stroke="#426da3" stroke-width="5" d="M45 4H132"/><path stroke="#af3547" stroke-width="5" d="M2 45H87"/><text y="63" x="1" font-size="8.5" textLength="130" lengthAdjust="spacingAndGlyphs">ЗАВОД «ИН ПЛАСТ ПОЛИМЕР»</text></svg>
+<div class="top"><div class="topnav"><a href="https://inplastpolimer.ru/company/" target="_blank" rel="noopener">О компании</a><a href="https://inplastpolimer.ru/services/" target="_blank" rel="noopener">Услуги</a><a href="https://inplastpolimer.ru/company/docs/" target="_blank" rel="noopener">Документы</a><a href="https://inplastpolimer.ru/projects/" target="_blank" rel="noopener">Проекты</a><a href="https://inplastpolimer.ru/news/" target="_blank" rel="noopener">Новости</a><a href="https://inplastpolimer.ru/articles/dostavka/informatsiya-o-dostavke/" target="_blank" rel="noopener">Доставка</a><a href="https://inplastpolimer.ru/contacts/" target="_blank" rel="noopener">Контакты</a></div><b><a class="tel" href="tel:+73432860118">+7 (343) 286-01-18</a></b></div><header><svg viewBox="0 0 136 68" width="126" height="62" aria-label="ИПП"><path stroke="#262042" stroke-width="7" fill="none" d="M5 10V36H10L31 13H38V39 M49 39V13H83V39 M94 39V13H128V39"/><path stroke="#426da3" stroke-width="5" d="M45 4H132"/><path stroke="#af3547" stroke-width="5" d="M2 45H87"/><text y="63" x="1" font-size="8.5" textLength="130" lengthAdjust="spacingAndGlyphs">ЗАВОД «ИН ПЛАСТ ПОЛИМЕР»</text></svg>
 <nav><a href="https://inplastpolimer.ru/product/" target="_blank" rel="noopener">Каталог</a><a href="https://inplastpolimer.ru/product/kolodtsy/" target="_blank" rel="noopener">Колодцы</a><a href="https://inplastpolimer.ru/product/rezervuary/" target="_blank" rel="noopener">Резервуары</a><a href="https://inplastpolimer.ru/product/truby-napornye-pnd-dlya-vodosnabzheniya/" target="_blank" rel="noopener">Трубы ПНД</a></nav>
 <button class="primary" id="basket">Моя заявка (0)</button></header>
 <main><h1 id="heading">Конфигуратор изделий</h1>
@@ -158,18 +208,18 @@ footer{padding-top:12px}
 <div class="intro"><h2>План участка</h2>Задайте размеры участка, проложите трубы и получите спецификацию.</div>
 <form id="siteSize"><label>Ширина, м<input id="sx" type="number" min="1" max="5000" value="250" required></label><span>×</span><label>Длина, м<input id="sy" type="number" min="1" max="5000" value="100" required></label><button class="primary">Создать план →</button><button type="button" id="example">Показать пример</button></form>
 <div id="work" hidden>
-<div class="bar"><b id="siteLabel"></b><div><button id="undo">↶ Отменить</button> <button id="newPlan" class="link">Новый план</button></div></div>
+<div class="bar"><b id="siteLabel"></b><div><button id="focusPlan">⛶ На весь экран</button> <button id="undo">↶ Отменить</button> <button id="newPlan" class="link">Новый план</button></div></div>
 <div id="viewTabs" class="bar"><div class="flex"><button data-view="2" class="active">План 2D</button><button data-view="3">Сеть 3D</button><button data-view="4">Продольный профиль</button></div><div class="flex"><button id="saveVariant">Сохранить вариант</button><button id="compare">Сравнить (0)</button></div></div>
 <div id="space" hidden><div class="bar"><span>Вращайте сеть мышью или пальцем</span><div class="flex"><button id="closer">＋</button><button id="farther">−</button><button id="original">Сбросить вид</button></div></div><canvas id="orbit"></canvas><small id="spaceNote">Схема сети. Диаметры и вертикальный масштаб увеличены для наглядности.</small></div>
-<div id="sectionView" hidden><div class="bar"><h2>Продольный профиль</h2><div class="flex"><label>Начало<select id="fromNode"></select></label><label>Конец<select id="toNode"></select></label></div></div><small>Кратчайший путь по трубам. Условные начальные отметки в метрах. Уклон показан в ‰ по направлению от начала к концу. Расчёт геометрический.</small><div id="longplot"></div><div id="levels"></div></div>
-<div id="paperTools" class="bar"><div class="flex"><button id="openPaper">＋ Подложка генплана</button><input id="paperFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" hidden><select id="pdfPage" hidden></select><button id="scalePaper" hidden>Задать масштаб</button><button id="clearPaper" hidden>Убрать</button></div><small id="paperState" role="status">PDF, JPG, PNG или WebP · обработка на устройстве</small></div>
+<div id="sectionView" hidden><div class="bar"><h2>Продольный профиль</h2><div class="flex"><label>Начало<select id="fromNode"></select></label><label>Конец<select id="toNode"></select></label></div></div><small>Кратчайший путь по трубам. Условные начальные отметки в метрах. Уклон показан в ‰ по направлению от начала к концу. Расчёт геометрический.</small><small id="dragValue">Тяните точки вверх или вниз. Зелёные меняют отметку земли, синие — лотка.</small><div id="longplot"></div><div id="levels"></div></div>
+<div id="paperTools" class="bar"><div class="flex"><button id="readyPaper">Пример подложки</button><button id="openPaper">＋ Загрузить свою</button><label><input id="sheetFit" type="checkbox" checked>На весь участок</label><input id="paperFile" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" hidden><select id="pdfPage" hidden></select><button id="scalePaper" hidden>Задать масштаб</button><button id="clearPaper" hidden>Убрать</button></div><small id="paperState" role="status">PDF, JPG, PNG или WebP · обработка на устройстве</small></div>
 <div class="drawing">
 <div class="panel"><div id="modes"></div><div id="params"></div>
 <label>Шаг сетки, м<select id="snap"><option>1</option><option selected>5</option><option>10</option><option>25</option></select></label>
 <label><input id="autoWell" type="checkbox" checked>Предложить колодцы на поворотах и ответвлениях</label>
 <small>Колодцы на схеме условные. Типы узлов, переходы и совместимость проверяет инженер.</small></div>
 <div class="board"><div class="bar"><span id="hint" role="status"></span><button id="finish" class="link">Завершить трассу</button></div>
-<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Схема участка"></svg>
+<div id="stageTools" class="flex"><small id="nodeCount"></small><button aria-label="Отдалить" id="zout">−</button><button id="z0">100%</button><button aria-label="Приблизить" id="zin">+</button></div><div id="stage"><svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="Схема участка"></svg></div>
 <div class="bar"><small>● Узел　◎ Колодец　▰ Резервуар</small><small id="pos"></small></div>
 <div id="coords" class="flex"><label>X, м<input type="number" id="px" min="0" value="0"></label><label>Y, м<input type="number" id="py" min="0" value="0"></label><button id="point">Поставить точку</button></div></div>
 </div>
@@ -180,9 +230,17 @@ footer{padding-top:12px}
 <div class="tools"><button id="plus" title="Приблизить">+</button><button id="minus" title="Отдалить">−</button><button id="home" title="Исходный вид">↺</button><button id="spin" title="Автовращение">▷</button><button id="full" title="На весь экран">⛶</button></div><div class="dims" id="dims"></div><div class="hint">↔　Потяните, чтобы повернуть модель</div></div></div>
 <div class="panel"><h2>Результаты</h2><div id="results"></div><hr><div class="bar"><div><small>Стоимость позиции</small><br><strong id="cost" aria-live="polite"></strong></div><button class="primary" id="add">В заявку　→</button></div><p class="muted">Демо-цены без доставки и монтажа. Комплектацию и размеры уточнит инженер.</p><button class="link" id="cancel" hidden>Вернуться без изменений</button></div></div><div class="film"><div><b>Разбор проекта с помощью ИИ</b><br><small>Концепция · видео без звука · 21 с</small></div><button id="watch">▶ Смотреть пример</button></div><div id="filesBelow"></div></section>
 <section id="order" hidden><div class="grid"><div class="panel"><h2>Состав заявки</h2><button class="link" id="backPlan">Открыть план участка →</button><div id="lines"></div><div class="bar"><button class="link" id="more">＋ Ещё изделие</button><button class="link" id="pipe">＋ Добавить трубу</button></div><hr><div class="bar"><b>Итого по демо-прайсу</b><strong id="total"></strong></div><p class="muted">Без доставки и монтажа</p><button id="quote">Коммерческое предложение / PDF</button></div>
-<form class="panel" id="contact"><h2>Контакты для расчёта</h2><label>Имя *<input required pattern=".*\S.*" name="person" autocomplete="name"></label><label>Как с вами связаться?<select id="method"><option>Телефон</option><option>Электронная почта</option></select></label><label id="tel">Телефон *<input type="tel" name="phone" placeholder="+7 999 123 45 67" required></label><label id="mail" hidden>Электронная почта *<input type="email" name="email"></label><label>Компания<input name="company"></label><label>Город доставки<input name="city"></label><label>Комментарий<textarea name="note" rows="3" placeholder="Например, укажите отметки лотков или условия монтажа"></textarea></label><div id="filesForm"></div><button class="primary" id="preview">Сформировать заявку →</button><p class="muted">Локальное демо. Контакты никому не отправляются.</p></form></div></section></main>
+<form class="panel" id="contact"><h2>Контакты для расчёта</h2><label>Имя *<input required pattern=".*\S.*" name="person" autocomplete="name"></label><label>Как с вами связаться?<select id="method"><option>Телефон</option><option>Электронная почта</option></select></label><label id="tel">Телефон *<input type="tel" name="phone" placeholder="+7 999 123 45 67" required></label><label id="mail" hidden>Электронная почта *<input type="email" name="email"></label><label>Организация покупателя<input name="company" autocomplete="organization"></label>
+<details open><summary>Реквизиты для КП</summary>
+<label>ИНН покупателя<input name="taxID" inputmode="numeric" maxlength="12" placeholder="10 или 12 цифр"></label>
+<label>КПП покупателя<input name="taxKPP" maxlength="9"></label>
+<label>Должность получателя<input name="position" placeholder="Например, главный инженер"></label>
+<label>Номер КП<input name="qnumber" maxlength="32" value="ДЕМО-001"></label></details><label>Объект / адрес доставки<input name="city"></label><label>Комментарий<textarea name="note" rows="3" placeholder="Например, укажите отметки лотков или условия монтажа"></textarea></label><div id="filesForm"></div><button class="primary" id="preview">Сформировать заявку →</button><p class="muted">Локальное демо. Контакты никому не отправляются.</p></form></div></section></main>
 <section id="offer" class="panel" hidden></section><footer class="bar"><small id="status">Демонстрационный прайс · ₽</small><button class="link" id="pricing">Настроить цены</button></footer>
-<dialog id="modal"><div class="bar"><h2 id="title"></h2><button onclick="this.closest('dialog').close()" aria-label="Закрыть">×</button></div><div id="inside"></div></dialog></div>
+<footer class="down"><section><div><b>Завод «ИН Пласт Полимер»</b><small>Производство полимерных труб и изделий для инженерных сетей</small><a href="https://inplastpolimer.ru/company/" target="_blank" rel="noopener">О компании</a><a href="https://inplastpolimer.ru/company/docs/" target="_blank" rel="noopener">Документы</a><a href="https://inplastpolimer.ru/company/requisites/" target="_blank" rel="noopener">Реквизиты</a></div>
+<div><b>Продукция</b><a href="https://inplastpolimer.ru/product/kolodtsy/" target="_blank" rel="noopener">Колодцы</a><a href="https://inplastpolimer.ru/product/rezervuary/" target="_blank" rel="noopener">Резервуары</a><a href="https://inplastpolimer.ru/product/truby-napornye-pnd-dlya-vodosnabzheniya/" target="_blank" rel="noopener">Трубы для водоснабжения</a><a href="https://inplastpolimer.ru/product/truby-pnd-dlya-gazoprovodov/" target="_blank" rel="noopener">Трубы для газопроводов</a><a href="https://inplastpolimer.ru/product/" target="_blank" rel="noopener">Весь каталог →</a></div>
+<div><b>Заказчикам</b><a href="https://inplastpolimer.ru/services/" target="_blank" rel="noopener">Услуги</a><a href="https://inplastpolimer.ru/projects/" target="_blank" rel="noopener">Проекты</a><a href="https://inplastpolimer.ru/articles/dostavka/informatsiya-o-dostavke/" target="_blank" rel="noopener">Доставка</a><a href="https://inplastpolimer.ru/news/" target="_blank" rel="noopener">Новости</a><a href="https://inplastpolimer.ru/contacts/" target="_blank" rel="noopener">Контакты</a></div>
+<div><b>Контакты</b><a class="tel" href="tel:+73432860118">+7 (343) 286-01-18</a><a href="mailto:info@inplastpolimer.ru">info@inplastpolimer.ru</a><small>Пн–Пт　08:00–17:00</small><address>Екатеринбург, ул. Розы Люксембург, 64, оф. 504</address><address>Производство · Заречный, ул. Промзона БЗСК, 2А/2, стр. 1</address></div></section><hr><small>ООО «ИН Пласт Полимер»　 ·　 Демонстрация конфигуратора　 ·　 Цены условные</small></footer><dialog id="modal"><div class="bar"><h2 id="title"></h2><button onclick="this.closest('dialog').close()" aria-label="Закрыть">×</button></div><div id="inside"></div></dialog></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -413,7 +471,7 @@ form.onsubmit=e=>{
  let text=['ИПП  /  ЗАЯВКА НА РАСЧЁТ',new Date().toLocaleDateString('ru-RU')+'  ·  Демо, без отправки','',...cart.map((v,i)=>{
  let c=calc(v)
  return (i+1)+'. '+names[v.t][v.kind]+' × '+v.qty+' — '+rub(c.sum)+'\n'+detail(v)+'\n'+c.rows.map(r=>'   '+r.label+' · '+r.q+' '+r.u+' × '+rub(r.p)+' = '+rub(r.sum)).join('\n')+'\n'
- }),cart.length?'ИТОГО   '+rub(total()):'Расчёт по вложениям',cart.some(v=>v.plan)?savedInfo:'','Вложения — '+(attached.map(f=>f.name).join(', ')||'нет'),'Демо-цены без доставки и монтажа. Размеры и совместимость требуют проверки заводом.','',f.get('person')+' · '+(f.get('phone')||f.get('email')),'Компания — '+(f.get('company')||'не указана'),'Доставка — '+(f.get('city')||'уточнить'),'Комментарий — '+(f.get('note')||'нет')].join('\n')
+ }),cart.length?'ИТОГО   '+rub(total()):'Расчёт по вложениям',cart.some(v=>v.plan)?savedInfo:'','Вложения — '+(attached.map(f=>f.name).join(', ')||'нет'),'Демо-цены без доставки и монтажа. Размеры и совместимость требуют проверки заводом.','',f.get('person')+' · '+(f.get('phone')||f.get('email')),'Компания — '+(f.get('company')||'не указана'),'ИНН '+(f.get('taxID')||'—')+' · КПП '+(f.get('taxKPP')||'—'),'КП № '+(f.get('qnumber')||'—')+' · '+(f.get('position')||''),'Доставка — '+(f.get('city')||'уточнить'),'Комментарий — '+(f.get('note')||'нет')].join('\n')
  popup('Предпросмотр заявки','<pre id="doc"></pre><div class="bar"><button class="primary" id="download">Скачать заявку</button><button id="zip">Скачать ZIP с файлами</button><button onclick="window.print()">Печать / PDF</button></div>')
  $('zip').onclick=()=>archive(text);$('doc').textContent=text;$('download').onclick=()=>save('IPP_order.txt',text)
 }
@@ -426,7 +484,7 @@ function planningMode(on){
  onlyFiles.hidden=!attached.length||!!cart.length||edit>=0||on
  $('filesBelow').querySelector('.next').textContent=on?'К расчёту заявки →':'Добавить изделие и перейти к заявке →'
  for(let b of $('tabs').children)b.classList.toggle('on',+b.dataset.t===(on?3:s.t))
- if(on){rotate(false);controls();paint()}else draw()
+ if(on){rotate(false);if(!site&&!seenDemo){seenDemo=true;examplePlan()}controls();paint()}else draw()
 }
 function controls(){
  $('modes').innerHTML=['Труба','Колодец','Резервуар','Удалить'].map((a,i)=>'<button data-mode="'+i+'" class="'+(mode===i?'active':'')+'">'+a+'</button>').join('')
@@ -444,7 +502,7 @@ $('modes').onclick=e=>{
  if(mode<3)tool=fresh([2,0,1][mode],mode===0?1:0)
  controls();paint()
 }
-function startSite(w,h){
+function startSite(w,h){adjustZoom(1);
  paper=null;cal=null;docPDF=null;paperUI();$('fromNode').innerHTML=$('toNode').innerHTML='';switchView(2)
  site={w,h,edges:[],objects:[],skip:[]};historyPlan=[];anchor=null
  $('siteSize').hidden=true;$('work').hidden=false
@@ -454,14 +512,8 @@ function startSite(w,h){
  mode=0;tool=fresh(2,1);controls();paint()
 }
 $('siteSize').onsubmit=e=>{e.preventDefault();startSite(+$('sx').value,+$('sy').value)}
-$('example').onclick=()=>{
- startSite(250,100)
- site.heights={'15:80':{ground:100,depth:1.8},'95:80':{ground:99.85,depth:2.05},'95:20':{ground:99.7,depth:2.2},'210:20':{ground:99.4,depth:2.475},'210:80':{ground:99.55,depth:2.325}}
- for(let [x,y] of [[15,80],[95,80],[95,20],[210,20]])place({x,y})
- anchor=null;tool.d=160;place({x:95,y:80});place({x:210,y:80})
- anchor=null;mode=2;tool=fresh(1);place({x:210,y:20});mode=0;tool=fresh(2,1);controls();paint();profile();$('toNode').value='210:20'
-}
-$('newPlan').onclick=()=>{if((site.edges.length||site.objects.length)&&!confirm('Очистить черновик плана? Сохранённые позиции останутся в заявке до следующего расчёта.'))return
+
+$('newPlan').onclick=()=>{if((site.edges.length||site.objects.length)&&!confirm('Очистить черновик плана? Сохранённые позиции останутся в заявке до следующего расчёта.'))return;exitBig()
  site=null;anchor=null;$('siteSize').hidden=false;$('work').hidden=true}
 function remember(){historyPlan.push(structuredClone(site));if(historyPlan.length>100)historyPlan.shift()}
 $('undo').onclick=()=>{if(historyPlan.length)site=historyPlan.pop();anchor=null;paint()}
@@ -551,15 +603,17 @@ function paint(){
  $('hint').textContent=[anchor?'Следующая точка · Ø '+tool.d+' мм. Можно сменить трубу.':'Выберите начало трассы на сетке или задайте X и Y.','Укажите точку колодца.','Укажите точку резервуара.','Нажмите на изделие или отрезок для удаления.'][mode]
  let colors=['#2360a7','#187975','#be7914','#854cb4','#394368']
  let label=(a,b,t)=>`<text x="${a}" y="${b}" font-family="Arial" font-weight="bold" font-size="17" text-anchor="middle" fill="#24385b" stroke="white" stroke-width="5" paint-order="stroke" pointer-events="none">${t}</text>`
- let html=`<defs><pattern id="cells" x="${x}" y="${y}" width="${grid}" height="${grid}" patternUnits="userSpaceOnUse"><path d="M0 ${grid}V0H${grid}" stroke="#c6d6e8" fill="none"/></pattern></defs><rect x="${x}" y="${y}" width="${w*k}" height="${h*k}" fill="white"/><rect x="${x}" y="${y}" width="${w*k}" height="${h*k}" fill="url(#cells)" stroke="#889eb9" stroke-width="2"/>`+label(480,y-20,w+' м')+label(480,Math.min(510,y+h*k+34),'Участок '+w+' × '+h+' м')
+ let html=`<defs><pattern id="cells" x="${x}" y="${y}" width="${grid}" height="${grid}" patternUnits="userSpaceOnUse"><path d="M0 ${grid}V0H${grid}" stroke="#c6d6e8" opacity="${paper?0.45:1}" fill="none"/></pattern></defs><rect x="${x}" y="${y}" width="${w*k}" height="${h*k}" fill="white"/><rect x="${x}" y="${y}" width="${w*k}" height="${h*k}" fill="url(#cells)" stroke="#889eb9" stroke-width="2"/>`+label(480,y-20,w+' м')+label(480,Math.min(510,y+h*k+34),'Участок '+w+' × '+h+' м')
  edges.forEach(({a,b,v},i)=>{
   let path='M'+X(a)+' '+Y(a)+'L'+X(b)+' '+Y(b)
-  html+=`<path data-edge="${i}" d="${path}" stroke="transparent" stroke-width="26"/><path data-edge="${i}" d="${path}" stroke="${colors[family[v.kind]]}" stroke-linecap="round" stroke-width="${Math.min(13,4+v.d/65)}"/>`
+  html+=`<path data-edge="${i}" d="${path}" stroke="transparent" stroke-width="26"/><path data-edge="${i}" d="${path}" stroke="${site.demo&&v.d>=250?'#245baa':colors[family[v.kind]]}" stroke-linecap="round" stroke-width="${Math.min(13,3+v.d/65)}"><title>Ø ${v.d} мм · ${round(dist(a,b))} м</title></path>`
  })
- edges.forEach(({a,b,v})=>{html+=label((X(a)+X(b))/2+(a.x===b.x?68:0),(Y(a)+Y(b))/2-10,round(dist(a,b))+' м · Ø'+v.d)})
+ if(edges.length<10)edges.forEach(({a,b,v})=>{html+=label((X(a)+X(b))/2+(a.x===b.x?68:0),(Y(a)+Y(b))/2-10,round(dist(a,b))+' м · Ø'+v.d)})
  const mark=p=>'data-x="'+p.x+'" data-y="'+p.y+'"'
  for(let {p} of nodes().values())html+=`<circle ${mark(p)} cx="${X(p)}" cy="${Y(p)}" r="7" fill="#24385b" stroke="white" stroke-width="2"/>`
- for(let {p,v,auto} of eq)html+=v.t===0?`<circle ${mark(p)} cx="${X(p)}" cy="${Y(p)}" r="12" stroke="${auto?'#c27912':'#283667'}" stroke-width="5" fill="white"/><circle pointer-events="none" cx="${X(p)}" cy="${Y(p)}" r="4" fill="#283667"/>`:`<rect ${mark(p)} x="${X(p)-23}" y="${Y(p)-13}" width="46" height="26" rx="9" stroke="white" stroke-width="3" fill="#9c3247"/>`
+ for(let {p,v,auto} of eq)html+=v.t===0?`<circle ${mark(p)} cx="${X(p)}" cy="${Y(p)}" r="10" stroke="${auto?'#c27912':'#283667'}" stroke-width="5" fill="white"/><circle pointer-events="none" cx="${X(p)}" cy="${Y(p)}" r="4" fill="#283667"/>`:`<rect ${mark(p)} x="${X(p)-23}" y="${Y(p)-13}" width="46" height="26" rx="9" stroke="white" stroke-width="3" fill="#9c3247"/>`
+ $('nodeCount').textContent=nodes().size+' узл. · '+edges.length+' уч.'+(site.demo?' · Синим — магистраль, зелёным — ветки':'')
+ if(edges.length>=10)Array.from(nodes().values()).forEach(({p},i)=>{html+=label(X(p)+16,Y(p)-14,i+1).replace('size="17"','size="13"')})
  if(anchor)html+=`<circle pointer-events="none" cx="${X(anchor)}" cy="${Y(anchor)}" r="19" stroke="#3269ae" stroke-width="3" fill="none"/>`
  $('map').setAttribute('viewBox','0 0 960 520');$('map').innerHTML=html;paperLayer();if(view!==2)switchView(view)
  let stats=[['Трубы',round(items.reduce((a,v)=>a+(v.t===2?v.len:0),0))+' м'],['Колодцы',eq.filter(o=>!o.v.t).length+' шт.'],['Резервуары',eq.filter(o=>o.v.t).length+' шт.'],['По плану',rub(items.reduce((a,v)=>a+calc(v).sum,0))]]
@@ -567,7 +621,7 @@ function paint(){
  $('breakdown').innerHTML=items.map(v=>'<div class="bar"><span>'+names[v.t][v.kind]+' · Ø '+v.d+' мм · '+(v.t===2?series[v.kind][v.grade]+' · '+v.len+' м':v.h+' мм × '+v.qty+' шт.')+'</span><b>'+rub(calc(v).sum)+'</b></div>').join('')+'<small>Оранжевым отмечены предложенные колодцы ('+eq.filter(o=>o.auto).length+'). Они включены в расчёт. Пересечение без общей точки не соединяет линии.</small>'
  $('applyPlan').disabled=!items.length&&!cart.some(v=>v.plan)
 }
-function applyPlan(){cal=null;
+function applyPlan(){exitBig();adjustZoom(1);cal=null;
  anchor=null;paint()
  cart=[...cart.filter(v=>!v.plan),...networkItems()]
  savedMap=$('map').outerHTML.replace('<svg ','<svg width="960" height="520" ')
@@ -738,12 +792,13 @@ function switchView(n){
 $('viewTabs').onclick=e=>{if(e.target.dataset.view)switchView(+e.target.dataset.view)}
 $('openPaper').onclick=()=>$('paperFile').click()
 function paperUI(){
+ $('sheetFit').checked=paper?.stretch!==false;$('sheetFit').disabled=!paper
  $('clearPaper').hidden=$('scalePaper').hidden=!paper
  $('pdfPage').hidden=!docPDF||docPDF.numPages<2
- $('paperState').textContent=paper?'Подложка вписана в участок. Для точных расстояний задайте масштаб.':'PDF, JPG, PNG или WebP · обработка на устройстве'
+ $('paperState').textContent=paper?paper.scale?'Масштаб подложки задан по отрезку.':paper.stretch===false?'Пропорции исходного листа сохранены.':'Лист заполняет участок. Для точных расстояний задайте масштаб.':'PDF, JPG, PNG или WebP · обработка на устройстве'
 }
 function mountImage(canvas){
- paper={src:canvas.toDataURL('image/jpeg',.88),ratio:canvas.width/canvas.height}
+ paper={src:canvas.toDataURL('image/jpeg',.88),ratio:canvas.width/canvas.height,stretch:true}
  cal=null;paperUI();paint()
 }
 async function pdfRender(){
@@ -772,17 +827,18 @@ $('paperFile').onchange=async e=>{
 }
 $('clearPaper').onclick=()=>{paper=cal=docPDF=null;paperUI();paint()}
 $('scalePaper').onclick=()=>{
- if(site.edges.length||site.objects.length){$('paperState').textContent='Масштаб задаётся до прокладки сети. Создайте новый план для изменения размеров.';return}
- cal=cal?null:[];paint()
+ if(!cal){paper.stretch=false;$('sheetFit').checked=false;cal=[];anchor=null;$('paperState').textContent='Пропорции исходного листа восстановлены. Укажите две точки на чертеже.'}
+ else{cal=null;paperUI()}
+ paint()
 }
 function sheetBox(){
- let {x,y,k}=transform,w=site.w*k,h=site.h*k,W=Math.min(w,h*paper.ratio),H=W/paper.ratio
+ let {x,y,k}=transform,w=site.w*k,h=site.h*k,W=paper.scale?paper.scale*k:paper.stretch!==false?w:Math.min(w,h*paper.ratio),H=paper.stretch!==false?h:W/paper.ratio
  return {x:x+(w-W)/2,y:y+(h-H)/2,W,H}
 }
 function paperLayer(){
  if(paper){
   let {x,y,W,H}=sheetBox()
-  $('map').children[1].insertAdjacentHTML('afterend',`<image href="${paper.src}" opacity="0.68" x="${x}" y="${y}" width="${W}" height="${H}"/>`)
+  $('map').children[1].insertAdjacentHTML('afterend',`<clipPath id="frameClip"><rect x="${transform.x}" y="${transform.y}" width="${site.w*transform.k}" height="${site.h*transform.k}"/></clipPath><image preserveAspectRatio="none" clip-path="url(#frameClip)" href="${paper.src}" opacity="0.83" x="${x}" y="${y}" width="${W}" height="${H}"/>`)
  }
  $('scalePaper').textContent=cal?'Отменить привязку':'Задать масштаб'
  if(cal){
@@ -793,13 +849,13 @@ function paperLayer(){
 function calibrate(e){
  let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('map').getScreenCTM().inverse()),{x,y,W,H}=sheetBox()
  if(p.x<x||p.x>x+W||p.y<y||p.y>y+H)return
- if(!cal.length){cal.push(p);paint();return}
+ if(!cal.length){cal.push(p);$('paperState').textContent='Теперь нажмите на второй конец отрезка.';paint();return}
  let pixels=dist(p,cal[0]);if(pixels<3)return
- let raw=prompt('Расстояние между точками, м');if(!raw)return
- let factor=num(raw)/pixels,w=round(W*factor),h=round(H*factor)
- if(!(w>=1&&h>=1&&w<=5000&&h<=5000)){$('paperState').textContent='Проверьте расстояние. Стороны участка от 1 до 5000 м.';return}
- site.w=w;site.h=h;cal=null;anchor=null;historyPlan=[]
- $('px').max=w;$('py').max=h;$('siteLabel').textContent='Участок '+w+' × '+h+' м';$('paperState').textContent='Масштаб задан по отрезку '+num(raw)+' м';paint()
+ let raw=prompt('Расстояние между точками, м');if(!raw){cal=null;paperUI();paint();return}
+ let size=W*num(raw)/pixels
+ if(!(size>0&&Number.isFinite(size))){$('paperState').textContent='Укажите положительное расстояние';return}
+ paper.scale=size;cal=null;anchor=null
+ $('paperState').textContent='Масштаб по отрезку '+num(raw)+' м. Границы участка и узлы сохранены.';paint()
 }
 
 let netRender,netCamera,world,yaw=-.48,pitch=.68,magnify=1.28,held,aim
@@ -819,7 +875,7 @@ function orbitModel(){
   let m=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.48,metalness:.08,transparent:alpha<1,opacity:alpha,depthWrite:alpha===1}))
   world.add(m);m.position.copy(pos);return m
  }
- const V=(x,y,z)=>new T.Vector3(x,y,z),datum=lev(nodes().values().next().value?.p||{x:0,y:0}).ground,surface=p=>(lev(p).ground-datum)*u
+ const V=(x,y,z)=>new T.Vector3(x,y,z),datum=lev(nodes().values().next().value?.p||{x:0,y:0}).ground,surface=p=>(lev(p).ground-datum)*2
  const point=p=>V((p.x-site.w/2)*u,surface(p)-lev(p).depth*2,(p.y-site.h/2)*u)
  function rod(a,b,r,color){
   let vec=b.clone().sub(a),m=shape(new T.CylinderGeometry(r,r,vec.length(),32),color,a.clone().lerp(b,.5))
@@ -869,8 +925,9 @@ $('original').onclick=()=>{yaw=-.48;pitch=.68;magnify=1.28;drawOrbit()}
 $('closer').onclick=()=>{magnify=Math.min(8,magnify*1.25);drawOrbit()}
 $('farther').onclick=()=>{magnify=Math.max(.4,magnify/1.25);drawOrbit()}
 
-function lev(p){return site.heights?.[key(p)]||{ground:100,depth:1.8}}
+function lev(p){return site.heights?.[key(p)]||{ground:site.demo?round(120.95-(p.x-19)*.022-(p.y-29)*.045+.08*Math.sin(p.x/9)):100,depth:1.8}}
 function profile(){
+ if(!dragLevel)$('dragValue').textContent='Тяните точки вверх или вниз. Зелёные меняют отметку земли, синие — лотка.'
  let graph=nodes(),ids=[...graph.keys()],A=$('fromNode'),B=$('toNode')
  let old=[A.value,B.value]
  let opts=ids.map((k,i)=>'<option value="'+k+'">'+(i+1)+' · '+k+' м</option>').join('')
@@ -895,14 +952,14 @@ function profile(){
  for(let k=B.value;k;k=prev.get(k)){
   let {p}=graph.get(k),v=lev(p);activeProfile.unshift({k,p,id:ids.indexOf(k)+1,d:distances.get(k),...v,z:v.ground-v.depth})
  }
- let a=activeProfile,lo=Math.min(...a.map(v=>v.z)),hi=Math.max(...a.map(v=>v.ground)),X=v=>60+870*v.d/a.at(-1).d,Y=z=>65+190*(hi-z)/(hi-lo)
+ let a=activeProfile,lo=dragLevel?.min??Math.min(...a.map(v=>v.z)),hi=dragLevel?.max??Math.max(...a.map(v=>v.ground)),X=v=>60+870*v.d/a.at(-1).d,Y=z=>65+190*(hi-z)/(hi-lo)
  let path=f=>a.map(v=>X(v)+','+Y(v[f])).join(' ')
  let text=(x,y,t,c='#263551')=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-family="Arial" font-size="15">${t}</text>`
  let graphSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 326"><rect width="990" height="326" fill="#fff"/>'+text(159,27,'Поверхность земли, м','#21775e')+text(416,27,'Отметка лотка, м','#265eaa')+text(810,27,'Расстояние от начала, м')
  graphSvg+='<polygon points="60,280 '+path('ground')+' 930,280" fill="#e8f4ef"/><polyline points="'+path('ground')+'" fill="none" stroke="#21775e" stroke-width="3"/><polyline points="'+path('z')+'" fill="none" stroke="#265eaa" stroke-width="5"/>'
  let last=-100
  a.forEach((v,i)=>{
- let x=X(v);graphSvg+='<path stroke="#8193ae" stroke-dasharray="4 4" d="M'+x+' 39V285"/><circle cx="'+x+'" cy="'+Y(v.z)+'" r="6" fill="#265eaa"/>'
+ let x=X(v);graphSvg+=`<path stroke="#8193ae" stroke-dasharray="4 4" d="M${x} 39V285"/><circle data-node="${i}" data-side="ground" cx="${x}" cy="${Y(v.ground)}" r="7" stroke="white" stroke-width="1.5" fill="#21775e"/><circle data-node="${i}" data-side="invert" cx="${x}" cy="${Y(v.z)}" r="8" stroke="white" stroke-width="1.5" fill="#265eaa"/>`
  if((x-last>=62&&x<=868)||i===a.length-1){graphSvg+=text(x,Y(v.ground)-12,v.ground.toFixed(2),'#21775e')+text(x,Y(v.z)+24,v.z.toFixed(2),'#265eaa')+text(x,311,round(v.d));last=x}
  v.slope=i?round((a[i-1].z-v.z)*1000/(v.d-a[i-1].d)):null
  })
@@ -924,7 +981,7 @@ function rememberOption(){
  if(!networkItems().length){alert('Сначала проложите трубу или разместите изделие.');return}
  let title=prompt('Название варианта','Вариант '+(variants.length+1))
  if(!title?.trim())return
- variants.push({title:title.trim().slice(0,55),layout:structuredClone(site),auto:$('autoWell').checked,image:paper,stats:metrics()})
+ variants.push({title:title.trim().slice(0,55),layout:structuredClone(site),auto:$('autoWell').checked,image:paper&&{...paper},stats:metrics()})
  $('compare').textContent='Сравнить ('+variants.length+')'
 }
 $('saveVariant').onclick=rememberOption
@@ -940,19 +997,19 @@ $('compare').onclick=()=>{
  let b=document.createElement('button');b.textContent='Открыть';r.insertCell().append(b)
  b.onclick=()=>{
  if(!confirm('Заменить текущий план выбранным вариантом? Несохранённые правки будут потеряны.'))return
- site=structuredClone(v.layout);historyPlan=[];anchor=null;cal=null;paper=v.image;docPDF=null;paperUI()
+ site=structuredClone(v.layout);historyPlan=[];anchor=null;cal=null;paper=v.image&&{...v.image};adjustZoom(1);docPDF=null;paperUI()
  $('siteLabel').textContent='Участок '+site.w+' × '+site.h+' м';$('autoWell').checked=v.auto
  $('px').max=site.w;$('py').max=site.h;$('modal').close();switchView(2);paint()
  }
  })
 }
 $('watch').onclick=()=>{
- popup('Как может работать разбор проекта','<video controls autoplay muted playsinline src="IPP_AI.mp4"></video><p class="muted">Концепция интерфейса. Документы из вашей заявки не распознаются.</p>')
+ popup('Как может работать разбор проекта','<video controls autoplay muted playsinline src="WinDemo.mp4"></video><p class="muted">Концепция интерфейса. Документы из вашей заявки не распознаются.</p>')
  $('modal').classList.add('wide')
 }
 $('modal').addEventListener('close',()=>{$('modal').classList.remove('wide');$('inside').querySelector('video')?.pause()})
 function serializeSVG(el){
- let copy=el.cloneNode(true);copy.setAttribute('xmlns','http://www.w3.org/2000/svg')
+ let copy=el.cloneNode(true);copy.removeAttribute('style');copy.setAttribute('xmlns','http://www.w3.org/2000/svg')
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy))
 }
 function snapshot(){
@@ -963,38 +1020,126 @@ function snapshot(){
  savedThumb=serializeSVG($('map'))
  if(activeProfile.length)savedInfo+='\nПрофиль. Узел X:Y · путь, м · земля, м · лоток, м · уклон, ‰\n'+activeProfile.map(v=>[v.k,round(v.d),v.ground,round(v.z),v.slope??'—'].join(' · ')).join('\n')
 }
+let seenDemo=false
+const surveySrc='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTQ0IiBoZWlnaHQ9Ijc4MCIgdmlld0JveD0iMTA4IDI3NSA5NzIgMzkwIj4KPGRlZnM+PHBhdHRlcm4gaWQ9ImxhbmQiIHdpZHRoPSI0OSIgaGVpZ2h0PSIzOCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTEwIDZsLTEgLTVtNCA1bC0xIC01IiBzdHJva2U9IiM4MDgzNzYiIHN0cm9rZS13aWR0aD0iLjciLz48L3BhdHRlcm4+PHBhdHRlcm4gaWQ9InBhdmUiIHdpZHRoPSI0IiBoZWlnaHQ9IjciIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0wIDVMNCAyIiBzdHJva2U9IiNhY2FjYWEiIHN0cm9rZS13aWR0aD0iLjY1Ii8+PC9wYXR0ZXJuPjwvZGVmcz4KPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMDggMjc1SDEwODBWNjY1SDEwOFoiLz48cGF0aCBmaWxsPSJ1cmwoI2xhbmQpIiBkPSJNMjA1IDM0M0wyNzQgMzM3IDEwMDUgMzU0IDEwMDggNTc3IDI0NSA1ODAgMTgzIDUyNVoiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGFhMzgyIiBzdHJva2Utd2lkdGg9IjEuMiI+PHBhdGggZD0iTTE3MiAyNzVMMTg1IDQ3MiAxNjAgNTcyIDI0NSA1ODBNMzI4IDU4MEwzMjMgNjY1TTY5NSA1ODJMNjk4IDY2NU05OTggMjc1TDEwMDUgMzU0TTEwMDggNTc3TDEwMzYgNjY1Ii8+PC9nPgo8ZyBzdHJva2U9IiNiOTg0NDYiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iLjg1Ij4KPHBhdGggZD0iTTMxMCAzMzdRMjUwIDM3NyAyNjAgNDExQzI2OSA0NTIgMjQxIDQ1NiAyNTggNDgxUTI3MSA0OTYgMjcyIDUxOUwzMDAgNTgwTTQyMCAzNDBDNDI0IDM4OSAzOTMgNDQyIDQyNiA0OTZRNDI5IDUwNyA0NTAgNTExUTM5MiA1NTUgNDE0IDU4ME00OTcgMzQwQzQ5MSA0MDAgNDc4IDQ5OSA1MTMgNTE5UTUzNSA1MjAgNTIwIDU0NVQ1NzAgNTgxTTU2MCAzNDNDNTE5IDUwMyA1ODQgNDQ2IDYxMiA1MTNRNjMyIDU2MSA2NTggNTY4TDc0MyA1ODJNNjExIDM0NFE2MDkgNDM5IDY3NiA0NzNUNzExIDU0M1E3NDMgNTY4IDgwNyA1NjRUOTIxIDU3NU02OTggMzQ1QzcxOCAzNjYgNjk3IDUwNiA3NjcgNTAyUTc5NyA1MDIgNzk3IDUzNVQ4NDUgNTQ3UTkwMSA1NDIgMTAwNyA1NjNNNzU2IDM0NlE3NzcgNDc5IDgyOSA0ODNUODY0IDUxMVE4NjQgNTQwIDkzNiA1NDhMMTAwNyA1NTFNOTAyIDM1MUM4ODIgNDY2IDk5MiA0MTMgMTAwNyA1MDgiLz4KPC9nPgo8ZyBzdHJva2U9IiM1MDUzNTEiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xMTMgNjQ5TDE1MyAzOTQgMTc0IDI3NU0xMjMgNjc0TDE2MiA0MjkgMTgzIDI3NU0xNTAgNjY1TDE3NiA1NjYgMTg0IDM3MCAxODQgMjczTTE2NyA2NDVMMTg1IDUyNiAxOTMgMzEwTTE3NSA0NzVMMjU3IDQ2NSAyNzAgMzgyTTE0OCAzOTRMMTgzIDM2NiAyMDYgMzQyTTE1MCAzNzZMMjQ5IDI4OCAzMDcgMjg5IDM5MiAyNzgiIHN0cm9rZS13aWR0aD0iMS4xIi8+PHBhdGggZD0iTTE1MCA2NjVMMTc4IDU0NSAxODggMzY4IDE4OCAyNzVNMTcyIDQ2MUwyNDggNDU0IDI2OSAzODVNMTQ4IDM4MkwyNTAgMjk1IDMxMCAyOTQgNDUwIDI4OCIgc3Ryb2tlLWRhc2hhcnJheT0iNyAzIi8+PHBhdGggZD0iTTMxMyAzOTVMMzE3IDM0MSAzOTYgMzQyIDM5NiAzOThaIiBzdHJva2UtZGFzaGFycmF5PSI4IDMiLz48cGF0aCBkPSJNMjI1IDU0MGw4IC0xNiAyMSA5IC05IDE0Wk0yMDcgNDQ4aDE5djEyaC0xOVoiIGZpbGw9InVybCgjcGF2ZSkiLz48L2c+CjxwYXRoIGQ9Ik0yMDUgMzQzTDI3NCAzMzcgNDE2IDM0MCA2OTYgMzQ1IDkwMiAzNTAgMTAwNSAzNTQgMTAwOCA1NzcgNjk4IDU4MiAyNDUgNTgwIDE4MyA1MjVaIiBmaWxsPSJub25lIiBzdHJva2U9IiNhYzM0MzMiIHN0cm9rZS13aWR0aD0iMi4zIi8+CjxnIGZpbGw9IiM0YTQzNDMiPjxwYXRoIGQ9Ik0yMDUgMzQzTDI3NCAzMzcgNDE2IDM0MCA2OTYgMzQ1IDkwMiAzNTAgMTAwNSAzNTQgMTAwOCA1NzcgNjk4IDU4MiAyNDUgNTgwIDE4MyA1MjVaIiBzdHJva2U9IiM3MDI0MjQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIuMSAzOCIvPjxjaXJjbGUgY3g9IjI2OSIgY3k9IjM4NyIgcj0iMyIvPjxjaXJjbGUgY3g9IjQyOCIgY3k9IjQwOSIgcj0iMyIvPjxjaXJjbGUgY3g9IjkwOCIgY3k9IjQ4NCIgcj0iMyIvPjwvZz4KPGcgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjExIiBmaWxsPSIjMzUzOTMzIiBmb250LXN0eWxlPSJpdGFsaWMiPgo8dGV4dCB4PSIyMzEiIHk9IjM1MCI+MTIwLjgyPC90ZXh0Pjx0ZXh0IHg9IjI3MCIgeT0iMzEwIj4xMjAuMjI8L3RleHQ+PHRleHQgeD0iMzI3IiB5PSIzNTIiPjEyMC45MzwvdGV4dD48dGV4dCB4PSI0MTEiIHk9IjMzNCI+MTIwLjY4PC90ZXh0Pjx0ZXh0IHg9IjQ5NSIgeT0iMzM1Ij4xMjAuODM8L3RleHQ+PHRleHQgeD0iNTU1IiB5PSIzMzciPjEyMC41ODwvdGV4dD48dGV4dCB4PSI2MTIiIHk9IjMzOCI+MTIwLjQ5PC90ZXh0Pjx0ZXh0IHg9IjY5MCIgeT0iMzM5Ij4xMjAuMjA8L3RleHQ+PHRleHQgeD0iNzUyIiB5PSIzNDIiPjExOS44MjwvdGV4dD48dGV4dCB4PSI4MjciIHk9IjM0MiI+MTE5LjcxPC90ZXh0Pjx0ZXh0IHg9Ijg5OCIgeT0iMzQzIj4xMTkuNjk8L3RleHQ+PHRleHQgeD0iOTYyIiB5PSIzNDQiPjExOS4zOTwvdGV4dD4KPHRleHQgeD0iMTM3IiB5PSIzOTAiPjEyMC44MzwvdGV4dD48dGV4dCB4PSIyMTYiIHk9IjM2OSI+MTE5LjM2PC90ZXh0Pjx0ZXh0IHg9IjI3OCIgeT0iMzg5Ij7QodCa0JI1PC90ZXh0Pjx0ZXh0IHg9IjI3NSIgeT0iNDAyIj4xMTkuMDk8L3RleHQ+PHRleHQgeD0iMzE4IiB5PSIzODkiPtCx0LXRgi4g0L/Qu9C40YLRizwvdGV4dD48dGV4dCB4PSI0MzYiIHk9IjQxMCI+0KHQmtCSNDwvdGV4dD48dGV4dCB4PSI0MzUiIHk9IjQyNSI+MTE3Ljc1PC90ZXh0Pjx0ZXh0IHg9IjQzMyIgeT0iMzc2Ij4xMTkuMjY8L3RleHQ+PHRleHQgeD0iNDk5IiB5PSIzNzgiPjExOS4zNDwvdGV4dD48dGV4dCB4PSI1NjAiIHk9IjM3NyI+MTE5LjE4PC90ZXh0Pjx0ZXh0IHg9IjY0NiIgeT0iMzg4Ij4xMTguODY8L3RleHQ+PHRleHQgeD0iNzI2IiB5PSIzNzciPjExOC44ODwvdGV4dD48dGV4dCB4PSI3NzkiIHk9IjM5NiI+MTE4LjEzPC90ZXh0Pjx0ZXh0IHg9Ijg2NSIgeT0iMzc2Ij4xMTguMTM8L3RleHQ+PHRleHQgeD0iOTM3IiB5PSI0MDgiPjExOC4xMzwvdGV4dD4KPHRleHQgeD0iMjA2IiB5PSI0MjQiPjExOS42ODwvdGV4dD48dGV4dCB4PSIyNjciIHk9IjQ0NCI+MTE4Ljg3PC90ZXh0Pjx0ZXh0IHg9IjM2NCIgeT0iNDUzIj4xMTkuMzU8L3RleHQ+PHRleHQgeD0iNDU5IiB5PSI0NTciPjExOC44NzwvdGV4dD48dGV4dCB4PSI0OTAiIHk9IjQzNCI+MTE5LjM3PC90ZXh0Pjx0ZXh0IHg9IjU5MCIgeT0iNDUwIj4xMTcuMjc8L3RleHQ+PHRleHQgeD0iNjY1IiB5PSI0NzUiPjExNy41NjwvdGV4dD48dGV4dCB4PSI3MjEiIHk9IjQyOSI+MTE4Ljc2PC90ZXh0Pjx0ZXh0IHg9IjgwMiIgeT0iNDMwIj4xMTguNzY8L3RleHQ+PHRleHQgeD0iODgwIiB5PSI0MzQiPjExOC43NjwvdGV4dD48dGV4dCB4PSI5MTUiIHk9IjQ4MyI+0KHQmtCSMzwvdGV4dD48dGV4dCB4PSI5MTUiIHk9IjUwMCI+MTE2Ljg2PC90ZXh0Pgo8dGV4dCB4PSIyMTkiIHk9IjUyMSI+0JzQnTI8L3RleHQ+PHRleHQgeD0iMjc5IiB5PSI1MDEiPjExOS4zNDwvdGV4dD48dGV4dCB4PSIzMzYiIHk9IjU0OSI+MTE4LjY5PC90ZXh0Pjx0ZXh0IHg9IjQxMyIgeT0iNTQzIj4xMTcuNzQ8L3RleHQ+PHRleHQgeD0iNDkyIiB5PSI1NTQiPjExNy43ODwvdGV4dD48dGV4dCB4PSI1NDgiIHk9IjUxNSI+MTE3LjY2PC90ZXh0Pjx0ZXh0IHg9IjYwMiIgeT0iNTQ5Ij4xMTcuMDI8L3RleHQ+PHRleHQgeD0iNjYzIiB5PSI1MzUiPjExNi44ODwvdGV4dD48dGV4dCB4PSI3MTciIHk9IjUyNCI+MTE2Ljg0PC90ZXh0Pjx0ZXh0IHg9Ijc4OCIgeT0iNTIxIj4xMTYuNTQ8L3RleHQ+PHRleHQgeD0iODQwIiB5PSI1MzQiPjExNi43NjwvdGV4dD48dGV4dCB4PSI4OTkiIHk9IjUzNCI+MTE2Ljc0PC90ZXh0Pjx0ZXh0IHg9Ijk2MiIgeT0iNTM1Ij4xMTYuNzg8L3RleHQ+PHRleHQgeD0iOTg3IiB5PSI1NjAiPjExNi4yODwvdGV4dD4KPHRleHQgeD0iMjM1IiB5PSI1OTciPjExOS40MDwvdGV4dD48dGV4dCB4PSIzNjUiIHk9IjU5OSI+MTE4LjA0PC90ZXh0Pjx0ZXh0IHg9IjQ2NyIgeT0iNjAwIj4xMTcuNzE8L3RleHQ+PHRleHQgeD0iNTY4IiB5PSI1OTkiPjExNy40MDwvdGV4dD48dGV4dCB4PSI2ODEiIHk9IjYwMCI+MTE2Ljc5PC90ZXh0Pjx0ZXh0IHg9Ijg2NyIgeT0iNTk3Ij4xMTYuMjg8L3RleHQ+CjwvZz48ZyBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMzYzQ4NGEiPjx0ZXh0IHg9IjE4NCIgeT0iNjM4Ij7QotCe0J/QntCT0KDQkNCk0JjQp9CV0KHQmtCQ0K8g0J7QodCd0J7QktCQICAvICDQlNCV0JzQnjwvdGV4dD48dGV4dCB4PSI3NDkiIHk9IjYzMSI+MDwvdGV4dD48dGV4dCB4PSI4NjciIHk9IjYzMSI+MjA8L3RleHQ+PHRleHQgeD0iOTc4IiB5PSI2MzEiPjQwINC8PC90ZXh0PjxwYXRoIGQ9Ik03NTAgNjM4aDYwbTYwIDBoNjAiIHN0cm9rZT0iIzMwMzYzOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTTc1MCA2MzVoMjQwdjZINzUwWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzAzNjM4Ii8+PC9nPjwvc3ZnPgo='
+function useSurvey(){
+ paper={src:surveySrc,ratio:162/65,demo:true};cal=docPDF=null;paperUI()
+ $('paperState').textContent='Топооснова по образцу · условная сеть. Исходная рамка 162 × 65 м.'
+}
+function examplePlan(){
+ startSite(162,65)
+ $('autoWell').checked=true
+ const trunk=[[19,29],[30,29],[43,29],[56,29],[69,29],[82,29],[94,29],[107,29],[120,29],[132,29],[144,29]]
+ const lines=[trunk,[[30,29],[30,19],[22,19]],[[43,29],[43,45],[55,45]],[[56,29],[56,18],[65,18]],[[69,29],[69,43],[79,43]],[[82,29],[82,18],[91,18]],[[94,29],[94,44],[105,44]],[[107,29],[107,18],[118,18]],[[120,29],[120,44],[133,44]],[[132,29],[132,19]]]
+ site.heights={}
+ lines.forEach((line,i)=>{
+  let branchLength=0,base=119.2-(line[0][0]-19)*.026
+  for(let j=1;j<line.length;j++){
+   let a={x:line[j-1][0],y:line[j-1][1]},b={x:line[j][0],y:line[j][1]}
+   site.edges.push({a,b,v:{...fresh(2,1),d:i?160:250}})
+   branchLength+=dist(a,b)
+   for(let p of [a,b]){
+    if(site.heights[key(p)])continue
+    let ground=round(120.95-(p.x-19)*.022-(p.y-29)*.045+.08*Math.sin(p.x/9))
+    let invert=i?base+branchLength*.009:119.2-(p.x-19)*.026
+    site.heights[key(p)]={ground,depth:round(ground-invert)}
+   }
+  }
+ })
+ site.objects.push({p:{x:144,y:29},v:fresh(1,0)},{p:{x:133,y:44},v:fresh(1,1)})
+ useSurvey();site.demo=true
+ let initial=site
+ variants=variants.filter(v=>!v.prepared)
+ let preset=[]
+ for(let i=0;i<2;i++){
+  site=structuredClone(initial)
+  if(i)site.edges.forEach(e=>e.v.d=e.v.d===160?200:315)
+  preset.push({prepared:true,title:i?'Б  ·  Ø315 / Ø200':'А  ·  Ø250 / Ø160',layout:site,auto:true,image:paper,stats:metrics()})
+ }
+ variants=[...preset,...variants]
+ site=initial
+ $('compare').textContent='Сравнить ('+variants.length+')'
+ $('snap').value=1;paint();profile();$('toNode').value='144:29';profile()
+}
+$('example').onclick=examplePlan
+$('readyPaper').onclick=()=>{useSurvey();paint()}
+$('sheetFit').onchange=()=>{if(paper){cal=null;paper.stretch=$('sheetFit').checked;delete paper.scale;paperUI();paint()}}
+$('focusPlan').onclick=()=>{
+ let active=$('plan').classList.toggle('big')
+ document.body.classList.toggle('editing',active)
+ $('focusPlan').textContent=active?'↙ Свернуть':'⛶ На весь экран'
+ $('plan').scrollTop=0
+}
+function exitBig(){if($('plan').classList.contains('big'))$('focusPlan').click()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').open)exitBig()})
+let factor=1
+function adjustZoom(z){
+ factor=Math.max(1,Math.min(5,z))
+ $('map').style.width=factor*100+'%';$('map').style.height=factor*100+'%'
+ $('z0').textContent=Math.round(factor*100)+'%'
+}
+$('z0').onclick=()=>adjustZoom(1)
+$('zin').onclick=()=>adjustZoom(factor*1.35)
+$('zout').onclick=()=>adjustZoom(factor/1.35)
+$('map').addEventListener('wheel',e=>{
+ if(!e.ctrlKey)return
+ e.preventDefault();adjustZoom(factor*(e.deltaY<0?1.25:.8))
+},{passive:false})
+let dragLevel=null
+const chart=$('longplot')
+chart.onpointerdown=e=>{
+ const handle=e.target.closest('[data-node]')
+ if(!handle||e.button!==0)return
+ let v=activeProfile[+handle.dataset.node],scale=chart.querySelector('svg').getScreenCTM().d
+ let max=Math.max(...activeProfile.map(x=>x.ground)),min=Math.min(...activeProfile.map(x=>x.z))
+ dragLevel={k:v.k,g:v.ground,d:v.depth,terrain:handle.dataset.side==='ground',y:e.clientY,ratio:(max-min)/190/scale,max,min,id:e.pointerId}
+ chart.setPointerCapture(e.pointerId);e.preventDefault()
+}
+chart.onpointermove=e=>{
+ const h=dragLevel;if(!h||e.pointerId!==h.id)return
+ let move=round((h.y-e.clientY)*h.ratio)
+ if(!move&&!h.changed)return
+ if(!h.changed){remember();h.changed=true}
+ let delta=Math.min(30-h.d,Math.max(.1-h.d,h.terrain?move:-move))
+ let next={ground:round(h.g+(h.terrain?delta:0)),depth:round(h.d+delta)}
+ site.heights??={};site.heights[h.k]=next;profile()
+ $('dragValue').textContent='Узел '+h.k+' · земля '+next.ground.toFixed(2)+' м · лоток '+(next.ground-next.depth).toFixed(2)+' м · глубина '+next.depth.toFixed(2)+' м'
+}
+chart.onpointerup=chart.onpointercancel=chart.onlostpointercapture=()=>{
+ if(!dragLevel)return
+ dragLevel=null;paint()
+}
+
 $('quote').onclick=()=>{
  let plan=cart.some(v=>v.plan),target=$('offer')
+ const val=k=>form.elements[k].value.trim()||'________________'
+ const money=n=>n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})
  target.innerHTML=`<div class="bar"><button id="leave">← В заявку</button><button class="primary" id="printOffer">Печать / Сохранить PDF</button></div>
- <div class="bar" style="margin:22px 0"><div><b class="logo">ИПП</b>　ИнПластПолимер</div><small>ДЕМО　/　${new Date().toLocaleDateString('ru-RU')}</small></div>
- <div class="quoteLine"><h1 style="font-size:30px;margin:6px 0">Коммерческое предложение</h1><p id="clientLine"></p><small>Предварительный расчёт. Демонстрационные цены. Предложение не является офертой завода.</small></div>
- ${plan?'<h2>План участка · '+savedName+'</h2><img id="mapPrint" alt="План сети">':''}
- <h2>Спецификация</h2><div class="scroll"><table><thead><tr><th>№</th><th>Оборудование и материалы</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr></thead><tbody>${cart.map((v,i)=>`<tr><td>${i+1}</td><td><b>${names[v.t][v.kind]}</b><br><small>${detail(v)}</small></td><td>${v.t===2?v.len+' м':v.qty+' шт.'}</td><td>${rub(v.t===2?calc(v).rows[0].p:calc(v).unit)}</td><td>${rub(calc(v).sum)}</td></tr>`).join('')}</tbody></table></div>
- <div class="sum bar">Итого по демо-прайсу<strong>${rub(total())}</strong></div>
- ${plan&&savedProfile?'<div style="break-inside:avoid"><h2>Профиль выбранной ветки</h2><img id="sectionPrint" alt="Продольный профиль"></div>':''}
- <p class="muted">Доставка, монтаж и соединительные детали в сумму не включены. Геометрию, классы труб и состав узлов необходимо сверить с проектом. Итоговую цену подтверждает поставщик.</p><div class="quoteLine bar"><b>ИнПластПолимер</b>inplastpolimer.ru　·　+7 343 286-01-18</div>`
- $('clientLine').textContent=[form.elements.company.value,form.elements.person.value,form.elements.city.value].filter(Boolean).join(' · ')||'Полимерные трубы и оборудование'
- if(plan){
-  $('mapPrint').src=savedThumb
-  let title=target.querySelector('.scroll').previousElementSibling
-  if(savedProfile){
-   $('sectionPrint').src=savedProfile
-   title.before($('sectionPrint').parentElement)
-  }
-  if(savedProfile||cart.length>3){
-   title.classList.add('newSheet')
-   title.textContent='ИПП  /  Спецификация'
-   let info=document.createElement('p');info.className='muted'
-   info.textContent='Участок '+savedName+' · '+cart.length+' поз. в заявке · '+rub(total())+' по демо-прайсу'
-   title.after(info)
-  }
- }
+ <div class="bill">
+ <div class="letter"><div><b style="font-size:30px;border-bottom:3px solid #aa3843">ИПП</b>　<b>ООО «ИН Пласт Полимер»</b></div><b class="stamp">ДЕМО · НЕ ДЛЯ ОПЛАТЫ</b></div>
+ <div class="requisites">ИНН 6617027003　 КПП 668301001　 ОГРН 1176658122651<br>624250, Свердловская область, г. Заречный, ул. Промзона БЗСК, д. 2А/2, оф. 2<br>+7 (343) 286-01-18　 info@inplastpolimer.ru　 inplastpolimer.ru</div>
+ <h1 id="billtitle"></h1>
+ <dl><dt>Поставщик</dt><dd>ООО «ИН Пласт Полимер»</dd><dt>Покупатель</dt><dd id="buyer"></dd><dt>Кому</dt><dd id="recipient"></dd><dt>Объект / доставка</dt><dd id="address"></dd></dl>
+ <div class="scroll"><table><thead><tr><th>№</th><th>Наименование и параметры</th><th>Ед.</th><th>Кол-во</th><th>Цена, ₽</th><th>Сумма, ₽</th></tr></thead><tbody>${cart.map((v,i)=>`<tr><td>${i+1}</td><td><b>${names[v.t][v.kind]}</b> · Ø${v.d} мм<br>${v.t===2?series[v.kind][v.grade]:v.plan?(v.t&&!v.kind?'L':'H')+' = '+v.h+' мм, базовое исполнение':detail(v)}</td><td>${v.t===2?'м':'шт.'}</td><td>${(v.t===2?num(v.len):v.qty).toLocaleString('ru-RU')}</td><td>${money(v.t===2?calc(v).rows[0].p:calc(v).unit)}</td><td>${money(calc(v).sum)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="billend"><div class="letter"><span>Всего позиций　${cart.length}</span><b>Итого　${money(total())} ₽</b></div>
+ <p>Цены условные. НДС отдельно не рассчитан. Доставка, монтаж и соединительные детали в стоимость не входят. Итоговые условия и комплектацию подтверждает поставщик.</p>
+ <p>Предварительное предложение. Не является счётом на оплату или офертой.</p>
+ <div class="letter"><span>Подготовил　________________</span><span>Согласовал　________________</span></div></div>
+ ${plan?'<section class="annex"><div class="letter"><b>ИПП　/　Приложение 1</b><span id="appNo"></span></div><h2>План сети · '+savedName+'</h2><img id="mapPrint" alt="План сети"><p>Схема размещения изделий. Размеры и привязки подлежат проверке.</p>'+(savedProfile?'<h2>Продольный профиль выбранной ветки</h2><img id="sectionPrint" alt="Продольный профиль">':'')+'<p>Демонстрационная геометрия. Для производства работ требуется проектная документация.</p></section>':''}
+ </div>`
+ const ref='№ '+val('qnumber')+' от '+new Date().toLocaleDateString('ru-RU')
+ $('billtitle').textContent='Коммерческое предложение '+ref
+ $('buyer').textContent=val('company')+'   ·   ИНН '+val('taxID')+'   /   КПП '+val('taxKPP')
+ $('recipient').textContent=[form.elements.position.value,val('person'),form.elements[$('method').selectedIndex?'email':'phone'].value].filter(Boolean).join(' · ')
+ $('address').textContent=val('city')
+ if(plan){$('appNo').textContent='К КП '+ref;$('mapPrint').src=savedThumb;if(savedProfile)$('sectionPrint').src=savedProfile}
  document.body.classList.add('printOffer');target.hidden=false;document.querySelector('#ipp main').hidden=true
  $('leave').onclick=()=>{target.hidden=true;document.body.classList.remove('printOffer');document.querySelector('#ipp main').hidden=false}
- $('printOffer').onclick=()=>window.print();window.scrollTo(0,0)
+ $('printOffer').onclick=async()=>{await Promise.allSettled([...target.querySelectorAll('img')].map(img=>img.decode()));window.print()};window.scrollTo(0,0)
 }
 
 render();list()
+if(location.hash==='#plan'){planningMode(true);$('plan').scrollIntoView()}
  })()</script><!--The MIT License
 
 Copyright © 2010-2023 three.js authors
