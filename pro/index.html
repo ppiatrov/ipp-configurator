@@ -223,7 +223,24 @@ body.editing{overflow:hidden}
 #ipp #transparency{width:190px;height:24px;padding:0;cursor:pointer}
 #ipp #pct{font-weight:bold;font-variant-numeric:tabular-nums;color:#206452}
 @media(max-width:560px){#ipp #transparency{width:calc(100% - 65px)}}
-</style>
+#ipp #views,#ipp .portList{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#ipp #views{padding:0 12px;justify-content:center}
+#ipp #views button,#ipp .portList button{padding:9px 11px;font-size:13px}
+#ipp button.chosen{color:white;background:#2e568d}
+#ipp .left{min-width:0}
+#ipp .left #view.draft{height:clamp(390px,44vw,680px);min-height:0;flex:auto}
+#ipp #view.draft>:not(#diagram){visibility:hidden}
+#ipp #diagram{background:#f5f8fc;position:absolute;inset:0;display:grid;place-items:center;z-index:5}
+#ipp #diagram svg{width:100%;height:100%;position:absolute}
+#ipp #diagram [data-grab]{cursor:grab;touch-action:none}
+#ipp #moveHint{display:block;text-align:center;padding:12px;color:#234c83}
+#ipp .requestNote{padding:12px;color:#394f6b;background:#f1f5fb;font-size:13px;margin:14px 0}
+#ipp .requestNote button{margin-top:10px;width:100%}
+#ipp #diagram[hidden],#ipp #views[hidden],#ipp #moveHint[hidden]{display:none}
+#ipp .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:761px){#ipp #views{position:sticky;top:0;background:#eef1f7;z-index:6;margin:0;padding:10px}#ipp #views:not([hidden])+#view{top:58px}}
+ #ipp #diagram [data-grab]{user-select:none}
+ </style>
 <div id="ipp">
 <div class="top"><div class="topnav"><a href="https://inplastpolimer.ru/company/" target="_blank" rel="noopener">О компании</a><a href="https://inplastpolimer.ru/services/" target="_blank" rel="noopener">Услуги</a><a href="https://inplastpolimer.ru/company/docs/" target="_blank" rel="noopener">Документы</a><a href="https://inplastpolimer.ru/projects/" target="_blank" rel="noopener">Проекты</a><a href="https://inplastpolimer.ru/news/" target="_blank" rel="noopener">Новости</a><a href="https://inplastpolimer.ru/articles/dostavka/informatsiya-o-dostavke/" target="_blank" rel="noopener">Доставка</a><a href="https://inplastpolimer.ru/contacts/" target="_blank" rel="noopener">Контакты</a></div><b><a class="tel" href="tel:+73432860118">+7 (343) 286-01-18</a></b></div><header><svg viewBox="0 0 136 68" width="126" height="62" aria-label="ИПП"><path stroke="#262042" stroke-width="7" fill="none" d="M5 10V36H10L31 13H38V39 M49 39V13H83V39 M94 39V13H128V39"/><path stroke="#426da3" stroke-width="5" d="M45 4H132"/><path stroke="#af3547" stroke-width="5" d="M2 45H87"/><text y="63" x="1" font-size="8.5" textLength="130" lengthAdjust="spacingAndGlyphs">ЗАВОД «ИН ПЛАСТ ПОЛИМЕР»</text></svg>
 <nav><a href="https://inplastpolimer.ru/product/" target="_blank" rel="noopener">Каталог</a><a href="https://inplastpolimer.ru/product/kolodtsy/" target="_blank" rel="noopener">Колодцы</a><a href="https://inplastpolimer.ru/product/rezervuary/" target="_blank" rel="noopener">Резервуары</a><a href="https://inplastpolimer.ru/product/truby-napornye-pnd-dlya-vodosnabzheniya/" target="_blank" rel="noopener">Трубы ПНД</a></nav>
@@ -252,11 +269,11 @@ body.editing{overflow:hidden}
 <div class="summary"><div id="numbers"></div><div id="breakdown"></div><div class="bar"><small>Демо-цены без монтажа, фитингов и запаса трубы</small><button class="primary" id="applyPlan">К расчёту заявки →</button></div></div>
 </div></section>
 <div class="grid edit"><div class="panel"><div id="fields"></div><div id="err" role="alert"></div></div>
-<div class="left"><div class="view" id="view"><canvas id="cv" tabindex="0" aria-label="3D-модель. Вращение стрелками"></canvas><div class="tag">◇　3D-МОДЕЛЬ</div>
-<div class="tools"><button id="plus" title="Приблизить">+</button><button id="minus" title="Отдалить">−</button><button id="home" title="Исходный вид">↺</button><button id="spin" title="Автовращение">▷</button><button id="full" title="На весь экран">⛶</button></div><div class="dims" id="dims"></div><div class="hint">↔　Потяните, чтобы повернуть модель</div></div></div>
+<div class="left"><div id="views"><button data-proj="0">3D</button><button data-proj="1">Спереди</button><button data-proj="2">Слева</button><button data-proj="3">Сверху</button></div><div class="view" id="view"><div id="diagram" hidden></div><canvas id="cv" tabindex="0" aria-label="3D-модель. Вращение стрелками"></canvas><div class="tag">◇　3D-МОДЕЛЬ</div>
+<div class="tools"><button id="plus" title="Приблизить">+</button><button id="minus" title="Отдалить">−</button><button id="home" title="Исходный вид">↺</button><button id="spin" title="Автовращение">▷</button><button id="full" title="На весь экран">⛶</button></div><div class="dims" id="dims"></div><div class="hint">↔　Потяните, чтобы повернуть модель</div></div><small id="moveHint" hidden></small></div>
 <div class="panel"><h2>Результаты</h2><div id="results"></div><hr><div class="bar"><div><small>Стоимость позиции</small><br><strong id="cost" aria-live="polite"></strong></div></div><div class="addActions"><button class="primary" id="add">Добавить в заявку</button><button id="goOrder">Добавить и перейти к заявке →</button><div role="status" id="added"></div></div><p class="muted">Демо-цены без доставки и монтажа. Комплектацию и размеры уточнит инженер.</p><button class="link" id="cancel" hidden>Вернуться без изменений</button></div></div><div class="film"><div><b>Автоматизированная разработка проекта (возможно, с помощью ИИ)</b><div class="filmNote">На входе — чертёж заказчика и ответы на вопросы. На выходе — готовая схема сети и спецификация для заявки.</div><small>Концепция · видео без звука · 34 с</small></small></div><button id="watch">▶ Смотреть пример</button></div><div id="filesBelow"></div></section>
 <section id="order" hidden><div class="grid"><div class="panel"><h2>Состав заявки</h2><button class="link" id="backPlan">Открыть план участка →</button><div id="lines"></div><div class="bar"><button class="link" id="more">＋ Ещё изделие</button><button class="link" id="pipe">＋ Добавить трубу</button></div><hr><div class="bar"><b>Итого по демо-прайсу</b><strong id="total"></strong></div><p class="muted">Без доставки и монтажа</p><button id="quote">Коммерческое предложение / PDF</button></div>
-<form class="panel" id="contact"><h2>Контакты для расчёта</h2><label>Имя *<input required pattern=".*\S.*" name="person" autocomplete="name"></label><label>Как с вами связаться?<select id="method"><option>Телефон</option><option>Электронная почта</option></select></label><label id="tel">Телефон *<input type="tel" name="phone" placeholder="+7 999 123 45 67" required></label><label id="mail" hidden>Электронная почта *<input type="email" name="email"></label><label>Организация покупателя<input name="company" autocomplete="organization"></label>
+<form class="panel" id="contact"><h2>Контакты для расчёта</h2><label>Что вам требуется?<select name="stage"><option>Оценить бюджет</option><option>Получить КП для согласования</option><option>Проверить проект перед заказом</option></select></label><label>Имя *<input required pattern=".*\S.*" name="person" autocomplete="name"></label><label>Как с вами связаться?<select id="method"><option>Телефон</option><option>Электронная почта</option></select></label><label id="tel">Телефон *<input type="tel" name="phone" placeholder="+7 999 123 45 67" required></label><label id="mail" hidden>Электронная почта *<input type="email" name="email"></label><label>Организация покупателя<input name="company" autocomplete="organization"></label>
 <details open><summary>Реквизиты для КП</summary>
 <label>ИНН покупателя<input name="taxID" inputmode="numeric" maxlength="12" placeholder="10 или 12 цифр"></label>
 <label>КПП покупателя<input name="taxKPP" maxlength="9"></label>
@@ -305,7 +322,7 @@ $('spin').onclick=()=>rotate(!auto)
 function model(s){
  if(!renderer){$('dims').style.display="block";return}
  g.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}});g.clear();g.position.set(0,0,0)
- let R=s.d/2000,H=(s.h-(s.t===0?s.nh:0))/1000,pi=Math.PI,body=0x333943,edge=0x242a34,blue=0x2668b8,steel=0xa9b8cb,well=s.t===0,pipe=s.t===2,horiz=pipe||s.t===1&&s.kind===0,cut=well&&s.cut,arc=cut?pi*1.45:pi*2,start=cut?1.13:0
+ let R=s.d/2000,H=(s.h-(s.t===0?s.nh:0))/1000,pi=Math.PI,body=0x333943,edge=0x242a34,blue=0x2668b8,steel=0xa9b8cb,well=s.t===0,pipe=s.t===2,horiz=pipe||s.t===1&&s.kind===0,cut=!pipe&&s.cut,arc=cut?pi*1.45:pi*2,start=cut?1.13:0
  function mesh(geo,c,x=0,y=0,z=0,parent=g){let m=new T.Mesh(geo,new T.MeshPhongMaterial({color:c,specular:0x484b50,shininess:38,side:T.DoubleSide}));m.position.set(x,y,z);parent.add(m);return m}
  function cyl(r,h,y,c=body,open=false,a=0,b=2*pi,parent=g){return mesh(new T.CylinderGeometry(r,r,h,96,1,open,a,b),c,0,y,0,parent)}
  function box(x,y,z,w,h,d,c){return mesh(new T.BoxGeometry(w,h,d),c,x,y,z)}
@@ -334,7 +351,7 @@ function model(s){
  g.children.slice(mark).forEach(o=>o.name="Горловина · Ø "+Math.round(neck*2000)+" мм");mark=g.children.length;if(s.ladder){let z=well?-R*.66:R+.07,x=horiz?-H*.3:0
  for(let side of [-.16,.16])box(side+x,0,z,.036,top*1.92,.036,steel)
  for(let i=0;i<Math.floor(top*2/.3+.0001);i++)box(x,-top+.20+i*.3,z,.35,.029,.035,steel)}
- if(cut)for(let a of [start,start+arc])box(R*.986*Math.sin(a),0,R*.986*Math.cos(a),.024,H,.024,0x727d8a)
+ if(cut&&!horiz)for(let a of [start,start+arc])box(R*.986*Math.sin(a),0,R*.986*Math.cos(a),.024,H,.024,0x727d8a)
  g.children.slice(mark).forEach(o=>o.name="Лестница");if(well&&s.kind===2){let valve=cyl(.075,R*1.95,-H/2+.24,blue);valve.rotation.z=pi/2;cyl(.09,.18,-H/2+.36,blue);rim(.115,-H/2+.46,0xca3434,.013)}
  if(well&&s.kind===4)for(let i=0;i<4;i++){let bracket=box(-R*.75,-H*.3+i*H*.19,0,.19,.035,.28,steel);bracket.name="Кабельная консоль"}
  if(well&&s.tray){
@@ -347,12 +364,18 @@ function model(s){
  tube.rotateY(Math.atan2(down.x,down.z));tube.name="Лоток"
  }
  s.ports.forEach((p,i)=>{
- let joint=new T.Group();g.add(joint);let a=p.a*pi/180,r=p.d/2000
- joint.name="Патрубок "+(i+1)+" · Ø "+p.d+" мм";joint.position.y=horiz?0:-H/2+(s.h-p.y)/1000
- joint.rotation.y=horiz?(i%2?pi/2:-pi/2):a
- let outlet=new T.Group();joint.add(outlet);outlet.rotation.x=pi/2;outlet.position.z=horiz?H/2:R
- cyl(r,.42,.14,body,true,0,2*pi,outlet);cyl(r*.89,.42,.14,0x13181e,true,0,2*pi,outlet)
- rim(r,.344,body,.011,outlet);rim(r,.03,edge,.018,outlet);rim(r,.29,blue,.009,outlet)
+ const pos=portShape(s,p),r=p.d/2000,L=p.l/1000
+ const joint=new T.Group();g.add(joint);joint.userData.port=i
+ joint.name='П'+(i+1)+' · '+roles[p.role]+' Ø'+p.d+' · вылет '+p.l+' мм'
+ joint.position.set(pos.x/1000,well?-H/2+(s.h-p.y)/1000:pos.y/1000,pos.z/1000)
+ joint.rotation.y=pos.a
+ const outlet=new T.Group();joint.add(outlet);outlet.rotation.x=pi/2
+ cyl(r,L+.07,(L-.07)/2,body,true,0,2*pi,outlet)
+ cyl(p.wall?r-p.wall/1000:r*.89,L+.07,(L-.07)/2,0x13181e,true,0,2*pi,outlet)
+ rim(r,L-.006,body,.009,outlet);rim(r,.02,edge,.015,outlet)
+ if(p.end===1)cyl(r*1.45,.035,L-.02,edge,true,0,2*pi,outlet)
+ if(p.end===2)cyl(r*1.13,.08,L-.04,body,true,0,2*pi,outlet)
+ rim(r*(p.end===2?1.13:1),L-.055,tab===1&&picked===i?0xe29235:blue,.011,outlet)
  })
  }
  let bounds=new T.Box3().setFromObject(g),size=bounds.getSize(new T.Vector3())
@@ -398,11 +421,12 @@ cv.addEventListener('pointerup',e=>{
  let o=ray.intersectObject(g,true)[0]?.object
  if(!o||!current)return
  while(o.parent!==g)o=o.parent
+ if(o.userData.port!=null){picked=o.userData.port;tab=1;render();track()}
  $('part').textContent=o.name||'Корпус · Ø '+current.d+' мм'
 })
 
 const rates={wall:['Стенка колодца','м²',9500],tank:['Корпус резервуара','м²',11700],neck:['Горловина с крышкой','м²',15500],tray:['Лоток','компл.',12000],step:['Ступень лестницы','шт',1200],special:['Доп. оснащение','компл.',8500]}
-for(let d of [110,160,200,250,315,400])rates['port'+d]=['Патрубок Ø'+d,'шт',2600+13*d]
+for(let d of [110,160,200,250,315,400])rates['port'+d]=['Деталь патрубка Ø'+d,'шт',2600+13*d]
 const diameters=[32,40,50,63,75,90,110,125,140,160,180,200,225,250,280,315,355,400,450,500,560,630,710,800,900,1000,1200]
 const pipeNames=['Вода · Моно ПЭ100','ГОФРОПЛАСТ','Газ · Моно','Кабельная ПНД','ИПП СВТ','Вода · Мульти','Вода · Защитная','Вода · Органик','Газ · Мульти','Газ · Защитная']
 const family=[0,1,2,3,4,0,0,0,2,2]
@@ -416,16 +440,35 @@ for(let k in pipeNames)for(let d of pipeSizes[k])for(let [j,v] of series[k].entr
  rates[code(k,j,d)]=[pipeNames[k]+' Ø'+d+' '+v,'м',Math.round(factor*d*d/160*mult)]
 }
 
-const rub=x=>x.toLocaleString('ru-RU')+' ₽',num=x=>+String(x).replace(',','.')
+const extras={hole:['Отверстие под патрубок','шт',850],weld:['Сварка патрубка','пог. м',2200],passes:['Проходов на один стык','раз',1],skew:['Косая врезка','шт',3400],extension:['Вылет сверх 350 мм','м',5200],flange:['Фланцевое подключение','шт',4200],socket:['Раструб','шт',1800]}
+ Object.assign(rates,extras)
+ function weldLength(p){
+  const b=p.d/2000,a=b/Math.cos(p.b*Math.PI/180),h=((a-b)/(a+b))**2
+  return Math.PI*(a+b)*(1+3*h/(10+Math.sqrt(4-3*h)))
+ }
+ function workInfo(v){
+  const c=calc(v),joints=v.ports.length*v.qty
+  const length=c.rows.filter(r=>r.k==='weld').reduce((n,r)=>n+r.q,0)*v.qty
+  return 'На позицию · отверстий '+joints+' · сварка ≈ '+length.toFixed(3)+' пог. м · проходов на стык '+rates.passes[2]
+ }
+ const rub=x=>x.toLocaleString('ru-RU')+' ₽',num=x=>+String(x).replace(',','.')
 function calc(s){
  const rows=[]
- function add(k,q=1,label=rates[k][0]){let [,u,p]=rates[k];q=+q.toFixed(3);rows.push({label,u,p,q,sum:Math.round(q*p)})}
+ function add(k,q=1,label=rates[k][0]){let [,u,p]=rates[k];q=+q.toFixed(3);rows.push({k,label,u,p,q,sum:Math.round(q*p)})}
  if(s.t===2)add(code(s.kind,s.grade,s.d),num(s.len))
  else{
  const D=s.d/1000
  add(s.t?'tank':'wall',Math.PI*D*((s.h-(s.t?0:s.nh))/1000+D/2),'Корпус с торцами')
  add('neck',Math.PI*(s.t?.64:s.neck/1000)*((s.t?.31:s.nh/1000)+(s.t?.64:s.neck/1000)/4))
- s.ports.forEach((v,i)=>add('port'+v.d,1,(i===1?'Выход':'Вход')+' Ø'+v.d))
+ s.ports.forEach((v,i)=>{
+ const id='П'+(i+1)+' · '
+ add('port'+v.d,1,id+roles[v.role]+' Ø'+v.d)
+ add('hole',1,id+'отверстие')
+ add('weld',weldLength(v)*rates.passes[2],id+'сварка × '+rates.passes[2])
+ if(v.b)add('skew',1,id+'косая врезка '+v.b+'°')
+ if(v.l>350)add('extension',(v.l-350)/1000,id+'вылет сверх 350 мм')
+ if(v.end)add(v.end===1?'flange':'socket',1,id+ends[v.end])
+ })
  if(s.tray)add('tray')
  if(s.ladder)add('step',Math.max(1,Math.floor((s.t&&!s.kind?s.d:s.h-(s.t?0:s.nh))/300)))
  if(!s.t&&s.special)add('special')
@@ -439,15 +482,15 @@ function save(name,body){
 function csv(){return ['Код;Позиция;Единица;Демо-цена в рублях',...Object.entries(rates).map(([k,v])=>[k,...v].join(';'))].join('\r\n')}
 function popup(title,html){$('title').textContent=title;$('inside').innerHTML=html;$('modal').showModal()}
 $('pricing').onclick=()=>{
- popup('Демо-прайс',`<p>Измените ставки в рублях или загрузите CSV с теми же кодами. Изменения действуют до закрытия страницы. Для повторного использования сохраните CSV.</p><div class="bar"><button id="export">Скачать CSV</button><input type="file" id="import" accept=".csv"></div><p id="msg" role="alert"></p><form id="rateForm"><div style="max-height:46vh;overflow:auto">${Object.entries(rates).map(([k,[name,u,p]])=>`<label class="bar">${name}, ₽/${u}<input style="width:115px" required type="number" min="1" max="10000000" name="${k}" value="${p}"></label>`).join('')}</div><hr><button class="primary">Применить цены</button></form>`)
+ popup('Демо-прайс',`<p>Патрубок — только деталь. На один патрубок считаем одно отверстие и один стык. Сварка ≈ периметр × число проходов. Косая врезка — отдельная доплата за подготовку. Все ставки условны. Ставка 0 отключает доплату. Измените ставки в рублях или загрузите CSV с теми же кодами. Изменения действуют до закрытия страницы. Для повторного использования сохраните CSV.</p><div class="bar"><button id="export">Скачать CSV</button><input type="file" id="import" accept=".csv"></div><p id="msg" role="alert"></p><form id="rateForm"><div style="max-height:46vh;overflow:auto">${Object.entries({...extras,...rates}).map(([k,[name,u,p]])=>`<label class="bar">${name}, ${k==='passes'?'раз':'₽/'+u}<input style="width:115px" required type="number" min="${Object.hasOwn(extras,k)&&k!=='passes'?0:1}" max="${k==='passes'?20:10000000}" name="${k}" value="${p}"></label>`).join('')}</div><hr><button class="primary">Применить цены</button></form>`)
  const f=$('rateForm')
  $('export').onclick=()=>save('IPP_prices.csv',csv())
  $('import').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
  try{
  let lines=(await file.text()).trim().split(/\r?\n/).slice(1),map=new Map()
- for(let l of lines){let parts=l.split(/[;\t,]/),k=parts[0],v=+parts[3];if(!Object.hasOwn(rates,k)||parts.length!==4||!Number.isInteger(v)||v<1||v>1e7)throw Error();map.set(k,v)}
- if(map.size!==Object.keys(rates).length)throw Error()
+ for(let l of lines){let parts=l.split(/[;\t,]/),k=parts[0],v=+parts[3];if(!Object.hasOwn(rates,k)||parts.length!==4||!Number.isInteger(v)||v<(Object.hasOwn(extras,k)&&k!=='passes'?0:1)||v>(k==='passes'?20:1e7))throw Error();map.set(k,v)}
+ for(let k in extras)if(!map.has(k))map.set(k,rates[k][2]);if(map.size!==Object.keys(rates).length)throw Error()
  for(let [k,v] of map)f.elements[k].value=v
  $('msg').textContent='Прайс загружен. Нажмите «Применить цены».'
  }catch{$('msg').textContent='Проверьте коды и целые цены в последнем столбце CSV.'}}
@@ -458,7 +501,7 @@ let cart=[],edit=-1
 function detail(v){
  if(v.plan&&v.t!==2)return 'Ø '+v.d+' мм · '+(v.t&&!v.kind?'длина ':'высота ')+v.h+' мм · базовая комплектация для оценки, патрубки и отметки уточнить по проекту'
  let info=v.t===2?series[v.kind][v.grade]+' · Ø '+v.d+' мм · '+v.len+' м':'Ø '+v.d+' мм · '+(v.t&&!v.kind?'длина ':'высота ')+v.h+' мм'+(!v.t?' · горловина Ø '+v.neck+' × '+v.nh+' мм':'')+(v.ladder?' · лестница':'')+(v.tray?' · лоток':'')
- if(v.t!==2)info+=' · '+v.ports.map((p,i)=>(i===1?'выход':'вход')+' Ø '+p.d+' мм'+(v.t?'':' на глубине '+p.y+' мм, '+p.a+'°')).join(' · ')
+ if(v.t!==2)info+=' · '+describe(v)+' · '+workInfo(v)
  return info
 }
 function total(){return cart.reduce((a,b)=>a+calc(b).sum,0)}
@@ -494,9 +537,9 @@ form.onsubmit=e=>{
  if(!cart.length&&!attached.length)return
  if(phone.required&&!/^(7|8)\d{10}$/.test(phone.value.replace(/[ ()+\-]/g,''))){phone.setCustomValidity('Введите 11 цифр, начиная с 7 или 8');phone.reportValidity();return}
  let f=new FormData(form)
- let text=['ИПП  /  ЗАЯВКА НА РАСЧЁТ',new Date().toLocaleDateString('ru-RU')+'  ·  Демо, без отправки','',...cart.map((v,i)=>{
+ let text=['ИПП  /  ЗАЯВКА НА РАСЧЁТ',new Date().toLocaleDateString('ru-RU')+'  ·  Демо, без отправки','Цель — '+f.get('stage'),'',...cart.map((v,i)=>{
  let c=calc(v)
- return (i+1)+'. '+names[v.t][v.kind]+' × '+v.qty+' — '+rub(c.sum)+'\n'+detail(v)+'\n'+c.rows.map(r=>'   '+r.label+' · '+r.q+' '+r.u+' × '+rub(r.p)+' = '+rub(r.sum)).join('\n')+'\n'
+ return (i+1)+'. '+names[v.t][v.kind]+' × '+v.qty+' — '+rub(c.sum)+'\n'+detail(v)+'\n'+(v.t!==2&&!v.plan?questions(v)+'\n':'')+c.rows.map(r=>'   '+r.label+' · '+r.q+' '+r.u+' × '+rub(r.p)+' = '+rub(r.sum)).join('\n')+'\n'
  }),cart.length?'ИТОГО   '+rub(total()):'Расчёт по вложениям',cart.some(v=>v.plan)?savedInfo:'','Вложения — '+(attached.map(f=>f.name).join(', ')||'нет'),'Демо-цены без доставки и монтажа. Размеры и совместимость требуют проверки заводом.','',f.get('person')+' · '+(f.get('phone')||f.get('email')),'Компания — '+(f.get('company')||'не указана'),'ИНН '+(f.get('taxID')||'—')+' · КПП '+(f.get('taxKPP')||'—'),'КП № '+(f.get('qnumber')||'—')+' · '+(f.get('position')||''),'Доставка — '+(f.get('city')||'уточнить'),'Комментарий — '+(f.get('note')||'нет')].join('\n')
  popup('Предпросмотр заявки','<pre id="doc"></pre><div class="bar"><button class="primary" id="download">Скачать заявку</button><button id="zip">Скачать ZIP с файлами</button><button onclick="window.print()">Печать / PDF</button></div>')
  $('zip').onclick=()=>archive(text);$('doc').textContent=text;$('download').onclick=()=>save('IPP_order.txt',text)
@@ -711,6 +754,7 @@ async function archive(text){
   return Uint8Array.from(out)
  }
  const entries=[['Заявка.txt',enc.encode('\ufeff'+text)],...attached.map((f,i)=>['files/'+(i+1)+'_'+f.name.replace(/[\\/:*?"<>|]/g,'_'),f])]
+ cart.forEach((v,i)=>{if(!v.plan&&v.t!==2)entries.push(['Изделие-'+(i+1)+'.html',enc.encode(sheetFile(v))])})
  if(cart.some(v=>v.plan))entries.push(['План.svg',enc.encode(savedMap)])
  let offset=0
  for(let [name,file] of entries){
@@ -730,7 +774,8 @@ function fresh(t,kind=0){
  let ports=[{d:200,y:1500,a:270},{d:200,y:1500,a:90}]
  if(!t&&kind===1)ports.push({d:160,y:1200,a:180})
  if(!t&&kind===4)ports.forEach(p=>p.d=110)
- return {t,kind,d:[1200,1800,kind===4?600:kind?200:160][t],h:[1800,kind?2400:3600,1000][t],nh:400,neck:800,cut:true,ladder:t===0,tray:t===0&&kind===3,special:!t&&[2,4].includes(kind),qty:1,len:10,grade:0,ports:t===2?[]:ports}
+ ports.forEach((p,i)=>{Object.assign(p,{l:350,b:0,role:i===1?1:0,end:0,type:0,wall:0});if(t===1)p.y=i?900:500})
+ return {medium:0,load:0,place:t?0:1,water:0,t,kind,d:[1200,1800,kind===4?600:kind?200:160][t],h:[1800,kind?2400:3600,1000][t],nh:400,neck:800,cut:t===0,ladder:t===0,tray:t===0&&kind===3,special:!t&&[2,4].includes(kind),qty:1,len:10,grade:0,ports:t===2?[]:ports}
 }
 let s=fresh(0),tab=0
 function select(label,k,options,v=s[k],indexed=false){return `<label>${label}<select data-k="${k}">${options.map((a,i)=>`<option value="${indexed?i:a}" ${v===(indexed?i:a)?'selected':''}>${a}</option>`).join('')}</select></label>`}
@@ -748,11 +793,169 @@ function guide(v){
  return `<div class="guide"><b>${line}</b><p>${feature}</p><small>Для заказа · ${info}</small><a target="_blank" rel="noopener" href="https://inplastpolimer.ru/product/${path}/">Характеристики на сайте ИПП ↗</a></div>`
 }
 
-function render(){
+let projection=0,picked=0,moving=null
+const roles=['Вход','Выход','Перелив','Слив','Вентиляция'],ends=['Гладкий','Фланец','Раструб'],pipeTypes=['Уточнить','ПЭ гладкая','Гофрированная','Спиральновитая']
+const media=['Уточнить','Ливневые стоки','Бытовые стоки','Техническая вода','Питьевая вода','Пожарный запас','Другая среда'],places=['Уточнить','Под землёй','На поверхности'],loads=['Уточнить','Газон','Легковой транспорт','Грузовой транспорт'],water=['Уточнить','Ниже дна','Выше дна']
+const horizontal=v=>v.t===1&&!v.kind, height=v=>horizontal(v)?v.d:v.h
+const rad=Math.PI/180
+function portShape(v,p){
+ const R=v.d/2,Y=height(v)/2-p.y,dx=Math.sin(rad*p.a),dz=Math.cos(rad*p.a)
+ let reach=R,normal=p.a
+ if(horizontal(v)){
+  let side=Math.sqrt(Math.max(0,R*R-Y*Y))/Math.abs(dz),end=v.h/2/Math.abs(dx)
+  reach=Math.min(side,end);normal=end<side?(dx>0?90:270):(dz>0?0:180)
+ }
+ const a=(normal+p.b)*rad
+ return {x:reach*dx,z:reach*dz,y:Y,ux:Math.sin(a),uz:Math.cos(a),a}
+}
+function describe(v){
+ return ['Среда: '+media[v.medium],'Монтаж: '+places[v.place],...(v.place===2?[]:['Нагрузка: '+loads[v.load], 'Грунтовые воды: '+water[v.water]]),...v.ports.map((p,i)=>'П'+(i+1)+' '+roles[p.role]+' Ø'+p.d+' мм, '+pipeTypes[p.type]+', '+ends[p.end]+', ось от дна '+(height(v)-p.y)+' мм, от верха '+p.y+' мм, положение '+p.a+'°, отклонение '+p.b+'°, вылет '+p.l+' мм'+(p.wall?' · стенка трубы '+p.wall+' мм, лоток от дна '+(height(v)-p.y-p.d/2+p.wall).toFixed(2)+' мм':''))].join(' · ')
+}
+function questions(v){
+ let missing=['среда','монтаж','нагрузка','грунтовые воды'].filter((_,i)=>![v.medium,v.place,v.load,v.water][i]&&!(i>1&&v.place===2))
+ if(v.ports.some(p=>!p.type))missing.push('тип трубы')
+ if(v.ports.some(p=>!p.wall&&p.type===1))missing.push('толщина стенки трубы')
+ return (missing.length?'Уточнить до передачи конструктору — '+missing.join(', ')+'.':'Основные данные указаны.')+(v.ports.some(p=>p.b)?' Косая врезка требует проверки.':'')
+}
+function portForm(){
+ picked=Math.min(picked,s.ports.length-1)
+ const i=picked,p=s.ports[i],sel=(label,k,arr)=>select(label,i+k,arr,p[k],true)
+ return '<div class="portList">'+s.ports.map((x,j)=>'<button data-port="'+j+'" class="'+(i===j?'chosen':'')+'">П'+(j+1)+' · '+roles[x.role]+'</button>').join('')+'</div><div class="row">'+sel('Назначение','role',roles)+select('Ø наруж., мм',i+'d',[110,160,200,250,315,400],p.d)+'</div><div class="row">'+input('Ось от дна, мм',i+'base',height(s)-p.y)+input('От верха, мм',i+'y',p.y)+'</div><div class="row">'+input('Положение, °',i+'a',p.a)+input('Вылет, мм',i+'l',p.l)+'</div>'+sel('Соединение','end',ends)+select('Отклонение в плане, °',i+'b',[-45,-30,-15,0,15,30,45],p.b)+'<small>0° положения — спереди, 90° — справа. Отклонение от перпендикуляра к стенке в плане. Вылет по оси от корпуса.</small>'+sel('Труба','type',pipeTypes)+(p.type<2?input('Стенка гладкой трубы, мм · 0 — уточнить',i+'wall',p.wall):'')+'<div class="portList">'+(s.ports.length<8?'<button id="extra">＋ Патрубок</button>':'')+(s.ports.length>2?'<button data-remove="'+i+'">Удалить П'+(i+1)+'</button>':'')+'</div>'
+}
+function options(){
+ return select('Рабочая среда','medium',media,s.medium,true)+select('Установка','place',places,s.place,true)+(s.place===2?'':select('Нагрузка над корпусом','load',loads,s.load,true)+select('Грунтовые воды','water',water,s.water,true))
+}
+function issues(v){
+ for(let [i,p] of v.ports.entries()){
+  let id='П'+(i+1)+' · '
+  if(!(p.y>=(v.t?0:v.nh)+p.d/2&&p.y<=height(v)-p.d/2))return id+'проверьте высоту оси с учётом радиуса патрубка.'
+  if(!(p.a>=0&&p.a<360&&p.l>=100&&p.l<=2000))return id+'положение 0–359°, вылет 100–2000 мм.'
+  if(!(p.wall>=0&&p.wall<p.d/2))return id+'проверьте стенку трубы.'
+  let a=portShape(v,p)
+  for(let j=0;j<i;j++){
+   let q=v.ports[j],b=portShape(v,q)
+   let seg=(u,l)=>[new T.Vector3(u.x,u.y,u.z),new T.Vector3(u.x+l*u.ux,u.y,u.z+l*u.uz)]
+   let c=new T.Vector3(),d=new T.Vector3()
+   const A=seg(a,p.l),B=seg(b,q.l)
+   const x=A[1].clone().sub(A[0]),y=B[1].clone().sub(B[0]),z=A[0].clone().sub(B[0])
+   const k=x.dot(y),m=x.dot(x),n=y.dot(y),det=m*n-k*k
+   let f=det>1e-5?Math.min(1,Math.max(0,(k*y.dot(z)-n*x.dot(z))/det)):0
+   c.copy(A[0]).lerp(A[1],f)
+   new T.Line3(...B).closestPointToPoint(c,true,d)
+   new T.Line3(...A).closestPointToPoint(d,true,c)
+   if(c.distanceTo(d)<(p.d+q.d)/2-.001)return id+'пересечение с П'+(j+1)+'. Измените положение или высоту.'
+  }
+ }
+ return ''
+}
+function sketch(v,mode,interactive=false){
+ const plan=mode===3,left=mode===2,h=height(v),hor=horizontal(v),D=v.d,W=hor&&!left?v.h:D,H=plan?D:h
+ const active=interactive?picked:-1
+ const scale=moving?.scale??Math.min(520/(W+2*Math.max(...v.ports.map(p=>p.l))+200),405/(H+(plan?2*Math.max(...v.ports.map(p=>p.l)):700)))
+ const X=x=>310+x*scale,Y=y=>255+y*scale
+ let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 525" font-family="Arial" font-size="16" text-anchor="middle" fill="#263e61">'
+ const line=(a,b,c,d,stroke='#7a94b1',w=1,extra='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+stroke+'" stroke-width="'+w+'" '+extra+'/>'
+ const txt=(x,y,n)=>'<text x="'+x+'" y="'+y+'">'+n+'</text>'
+ const rect=(x,y,w,h)=>'<rect x="'+X(x)+'" y="'+Y(y)+'" width="'+w*scale+'" height="'+h*scale+'" fill="#dae7f6" stroke="#385779" stroke-width="2"/>'
+ let roundBody=plan?!hor:hor&&left
+ out+=roundBody?'<circle cx="310" cy="255" r="'+D*scale/2+'" fill="#dae7f6" stroke="#385779" stroke-width="2"/>':rect(-W/2,-H/2,W,H)
+ if(plan)out+='<circle cx="310" cy="255" r="'+(v.t?320:v.neck/2)*scale+'" fill="#fff" stroke="#385779"/>'
+ else{let neck=v.t?640:v.neck,nh=v.t?310:v.nh
+ if(!v.t)out=out.replace(rect(-W/2,-H/2,W,H),rect(-W/2,-H/2+nh,W,H-nh))
+ out+=rect(-neck/2,-H/2-(v.t?nh:0),neck,nh)}
+ out+=line(20,255,600,255,'#829ab4',1,'stroke-dasharray="8 5"')+line(310,38,310,458,'#829ab4',1,'stroke-dasharray="8 5"')
+ out+=txt(310,24,['','Спереди','Слева','Сверху'][mode]+'   ·   '+(hor?'L '+v.h+'   /   Ø'+D:'Ø'+D+'   /   H '+h)+' мм')
+ if(plan)out+=txt(310,477,'0° · перед')+txt(582,236,'90°')+txt(39,236,'270°')
+ const coords=[]
+ for(let [i,p] of v.ports.entries()){
+  let a=portShape(v,p),x=X(left?a.z:a.x),y=Y(plan?a.z:-a.y),dx=left?a.uz:a.ux,dy=plan?a.uz:0
+  let tx=x+dx*p.l*scale,ty=y+dy*p.l*scale,color=i===active?'#ba3d44':'#25629a'
+  out+=line(x,y,tx,ty,color,p.d*scale)+line(x,y,tx,ty,'#f8fbff',Math.max(1,p.d*scale-4))
+  if(Math.hypot(dx,dy)<.01)out+='<circle cx="'+x+'" cy="'+y+'" r="'+p.d*scale/2+'" stroke="'+color+'" stroke-width="2" fill="white"/>'
+  coords.push({tx,ty,dx,dy,color,x,y})
+ }
+ for(let i of coords.map((_,i)=>i).sort((a,b)=>(a===active)-(b===active))){
+  let {tx,ty,color}=coords[i]
+  out+='<g data-grab="'+i+'"><circle cx="'+tx+'" cy="'+ty+'" r="15" fill="'+color+'" stroke="white" stroke-width="2"/><text x="'+tx+'" y="'+(ty+5)+'" fill="white" font-weight="bold">'+(i+1)+'</text></g>'
+ }
+ if(interactive&&!plan){
+  out+='<g pointer-events="none">'
+  const c=coords[active],xx=c.tx<310?555:65
+  const bottom=Y(h/2)
+  out+=line(xx,bottom,xx,c.ty,'#ab3646')+line(xx-8,bottom,xx+8,bottom)+line(xx-8,c.ty,xx+8,c.ty)+line(xx,bottom,310,bottom,'#7a94b1',1,'stroke-dasharray="4 5"')+line(xx,c.ty,c.tx,c.ty,'#ab3646',1,'stroke-dasharray="4 5"')
+  out+=txt(xx,bottom+23,(h-v.ports[active].y)+' мм')+'</g>'
+ }
+ if(interactive){
+  let p=v.ports[active]
+  out+=txt(310,510,'П'+(active+1)+'   ·   Ø'+p.d+'   ·   ось '+(h-p.y)+'   ·   '+p.a+'°   ·   вылет '+p.l+' мм')
+  sketch.frame={scale,coords}
+ }
+ return out+'</svg>'
+}
+function redrawPorts(){
+ let live=s.t!==2&&projection>0
+ $('views').hidden=s.t===2
+ $('diagram').hidden=!live
+ $('view').classList.toggle('draft',live)
+ $('views').querySelectorAll('button').forEach((el,i)=>el.classList.toggle('chosen',projection===i))
+ if(live){
+ $('diagram').innerHTML=sketch(s,projection,true)
+ $('moveHint').textContent=projection===3?'Тяните номер для поворота и изменения вылета.':'Тяните номер по высоте. Для вылета тяните вдоль видимой оси.'
+ }
+ $('moveHint').hidden=!live
+}
+$('views').onclick=e=>{
+ if(!e.target.hasAttribute('data-proj'))return
+ projection=+e.target.dataset.proj;rotate(false)
+ if(projection)tab=1
+ render()
+}
+const paperView=$('diagram')
+paperView.onpointerdown=e=>{
+ const m=e.target.closest('[data-grab]')
+ if(!m||e.button!==0||!valid())return
+ picked=+m.dataset.grab
+ const p=s.ports[picked],f=sketch.frame
+ moving={scale:f.scale,start:structuredClone(p),coord:f.coords[picked],inv:paperView.firstChild.getScreenCTM().inverse(),x:e.clientX,y:e.clientY}
+ paperView.setPointerCapture(e.pointerId);e.preventDefault();tab=1;render()
+}
+paperView.onpointermove=e=>{
+ if(!moving)return
+ let {start,coord,scale,inv}=moving,dx=(e.clientX-moving.x)*inv.a,dy=(e.clientY-moving.y)*inv.d
+ if(!moving.changed&&Math.hypot(dx,dy)<2)return
+ if(!moving.changed){recordChange();moving.changed=true}
+ let p=s.ports[picked],next={...start},l=start.l
+ if(projection===3){
+  let x=(coord.tx+dx-310)/scale,z=(coord.ty+dy-255)/scale
+  // Fit the projected endpoint, including skew and the two flat tank ends.
+  let score=Infinity
+  for(let deg=0;deg<360;deg++){
+   const a=portShape(s,{...start,a:deg})
+   const length=Math.max(100,Math.min(2000,(x-a.x)*a.ux+(z-a.z)*a.uz))
+   const error=(x-a.x-length*a.ux)**2+(z-a.z-length*a.uz)**2
+   if(error<score){score=error;l=length;next.a=deg}
+  }
+ }else{
+  next.y=Math.max((s.t?0:s.nh)+Math.ceil(p.d/2),Math.min(height(s)-Math.ceil(p.d/2),start.y+Math.round(dy/scale)))
+  if(Math.abs(coord.dx)>.15)l+=dx/scale/coord.dx
+ }
+ next.l=Math.max(100,Math.min(2000,Math.round(l)))
+ s.ports[picked]=next
+ if(issues(s)){s.ports[picked]=p;$('moveHint').textContent='Пересечение патрубков. Выберите другую точку.';return}
+ render()
+}
+paperView.onpointerup=paperView.onpointercancel=paperView.onlostpointercapture=()=>{if(moving){moving=null;redrawPorts();track()}}
+function dataSheet(v){
+ return '<section style="break-inside:avoid"><h2>'+names[v.t][v.kind]+' · '+v.qty+' шт.</h2><p>'+detail(v)+'</p><div style="display:flex">'+[1,2,3].map(i=>'<div style="width:33%">'+sketch(v,i)+'</div>').join('')+'</div><p>Размеры в мм. Ось от дна. Положение от передней стороны к правой. Виды схематические, скрытые подключения показаны условно.</p><p>'+questions(v)+'</p><b>Предварительно за позицию — '+rub(calc(v).sum)+'</b><p>Проверить стенки корпуса, соединения, прочность и технологию сварки до производства.</p></section>'
+}
+
+ function sheetFile(v){return '<!doctype html><meta charset="utf-8"><title>ИПП · Лист изделия</title><style>body{max-width:1060px;margin:4% auto;padding:15px;font:15px/1.6 Arial;color:#243757}h1{border-bottom:2px solid #a13248}</style><h1>ИПП · Лист изделия / демо</h1>'+dataSheet(v)}
+ $('results').onclick=e=>{if(e.target.id==='tech'&&valid())save('IPP_item.html',sheetFile(s))}
+ function render(){
  let {t,kind}=s
  $('tabs').innerHTML=['Колодцы','Резервуары','Трубы','План участка'].map((a,i)=>`<button data-t="${i}" class="${i===t?'on':''}" ${edit>=0&&i!==t?'disabled':''}>${a}</button>`).join('')
  let html='<h2>'+['Колодец','Резервуар','Труба'][t]+'</h2>'+(t===2?'<div class="families">'+families.map((n,i)=>'<button data-family="'+i+'" class="'+(i===family[kind]?'active':'')+'">'+n+'</button>').join('')+'</div>':'')+select(t===2?'Линейка труб':'Исполнение','kind',names[t],kind,true)
- html+=guide(s)
+ if(!(t===1&&tab===1))html+=guide(s)
  if(t!==2)html+='<div class="segment">'+['Размеры','Патрубки','Опции'].map((n,i)=>`<button data-tab="${i}" class="${tab===i?'active':''}">${n}</button>`).join('')+'</div>'
  if(t===2)html+=select('Наружный диаметр, мм','d',pipeSizes[kind])+select([1,4].includes(kind)?'Кольцевая жёсткость':'Серия','grade',series[kind],s.grade,true)+input('Общая длина, м','len')+'<small>Показан фрагмент. Размеры и сочетания серий демонстрационные. Добавьте трубу в заявку, затем выберите следующую.</small>'
  else if(tab===0){
@@ -760,10 +963,9 @@ function render(){
  input(!t?'Полная высота, мм':kind?'Высота корпуса, мм':'Длина корпуса, мм','h')
  if(!t)html+=select('Диаметр горловины, мм','neck',[600,800,1000].filter(x=>x<s.d))+input('Высота горловины, мм','nh')
  }else if(tab===1){
- html+=s.ports.map((p,i)=>'<b>'+(i===1?'Отводящий':'Подводящий '+(i?i:1))+'</b><br><br>'+select('Диаметр, мм',i+'d',[110,160,200,250,315,400],p.d)+(t?'':'<div class="row">'+input('Глубина, мм',i+'y',p.y)+input('Угол, °',i+'a',p.a)+'</div>')+(i>1?'<button class="link" data-remove="'+i+'">Убрать патрубок</button>':'')+'<hr>').join('')
- if(!t)html+='<small>Глубина от верха до оси. Угол от передней стороны корпуса.</small><br>'+(s.ports.length<5?'<button class="link" id="extra">＋ Добавить вход</button>':'')
- }else html+=check('Лестница','ladder')+(!t?check('Лоток','tray'):'')
- if(!t)html+='<hr>'+check('Показать разрез','cut')
+ html+=portForm()
+ }else html+=options()+check('Лестница','ladder')+(!t?check('Лоток','tray'):'')
+ if(t!==2&&!projection)html+='<hr>'+check('Показать разрез','cut')
  if(t!==2)html+=input('Количество, шт.','qty')
  $('fields').innerHTML=html
  $('cancel').hidden=edit<0;$('add').textContent=edit<0?'Добавить в заявку　→':'Сохранить изменения'
@@ -774,15 +976,29 @@ $('fields').onclick=e=>{
  let d=e.target.dataset
  if('family' in d){s=fresh(2,+d.family);render();return}
  if('tab' in d){tab=+d.tab;render()}
- if(e.target.id==='extra'){s.ports.push({d:160,y:s.h-350,a:[0,180,45,135,225,315].find(a=>!s.ports.some(p=>p.a===a))});render()}
+ if('port' in d){picked=+d.port;render()}
+ if(e.target.id==='extra'&&s.ports.length<8){
+ let p={d:160,y:Math.round(height(s)*.55),l:350,b:0,role:0,type:0,wall:0,end:0}
+ picked=s.ports.length;s.ports.push(p)
+ for(let a of [0,180,45,135,225,315,90,270]){p.a=a;if(!issues(s))break}
+ render()}
  if('remove' in d){s.ports.splice(+d.remove,1);render()}
 }
 $('fields').oninput=e=>{
  let el=e.target,k=el.dataset.k;if(!k)return
  let v=el.type==='checkbox'?el.checked:k==='len'?el.value:/^\d+$/.test(el.value)?+el.value:NaN
- if(k==='kind'){s=fresh(s.t,v);tab=0;render();return}
- if(/^\d/.test(k))s.ports[+k[0]][k[1]]=v
+ if(k==='kind'){picked=0;s=fresh(s.t,v);tab=0;render();return}
+ if(/^\d/.test(k)){
+ const p=s.ports[+k[0]],f=k.slice(1)
+ if(f==='base')p.y=height(s)-v
+ else if(f==='wall')p.wall=/^[0-9]+([.,][0-9]{1,2})?$/.test(el.value)?num(el.value):NaN
+ else p[f]=f==='b'?+el.value:v
+ if(f==='type'&&v>1)p.wall=0
+ if(f==='base'||f==='y'){let other=$('fields').querySelector('[data-k="'+k[0]+(f==='base'?'y':'base')+'"]');other.value=Number.isFinite(p.y)?height(s)-v:''}
+ if(f==='role'||f==='type'){render();return}
+ }
  else{s[k]=v}
+ if(k==='place'){if(s.place===2){s.load=s.water=0}render();return}
  if(k==='d'&&!s.t){if(s.neck>=v)s.neck=800;render()}else update()
 }
 function valid(){
@@ -792,12 +1008,14 @@ function valid(){
  else if(!(s.h>=1000&&s.h<=(s.t?12000:6000)))message='Введите размер от 1000 до '+(s.t?12000:6000)+' мм.'
  else if(!s.t){
  if(!(s.nh>=150&&s.nh<=800&&s.h-s.nh>=600))message='Высота горловины 150–800 мм. Ствол от 600 мм.'
- else if(s.ports.some(p=>!(p.y>=s.nh+p.d/2&&p.y<=s.h-p.d/2&&p.a>=0&&p.a<360)))message='В «Патрубках» проверьте глубину оси между дном и горловиной с учётом радиуса. Угол от 0 до 359°.'
- else if(s.ports.some((p,i)=>s.ports.slice(i+1).some(q=>Math.hypot(s.d*Math.sin((p.a-q.a)*Math.PI/360),p.y-q.y)<(p.d+q.d)/2)))message='Патрубки пересекаются. Измените глубину или угол.'
  }
+ if(!message&&s.t!==2)message=issues(s)
  $('err').textContent=message;return !message
 }
 function update(){
+ picked=Math.max(0,Math.min(picked,s.ports.length-1))
+ if(s.t===2)projection=0
+ $('diagram').textContent='Проверьте параметры в левой панели.'
  if(!valid()){$('cost').textContent='—';$('results').textContent='Проверьте параметры';$('add').disabled=true;refreshActions();cv.style.opacity=.15;svg.innerHTML='';current=null;$('dims').textContent='Размеры не заданы';return}
  cv.style.opacity=1;$('add').disabled=false;refreshActions()
  let {t,d,h,kind}=s,c=calc(s)
@@ -806,7 +1024,8 @@ function update(){
  $('results').innerHTML=row(t===2?'Наружный диаметр':'Внутренний диаметр',d+' мм')+(t===2?row('Метраж',s.len+' м'):row(t&&!kind?'Длина корпуса':t?'Высота корпуса':'Полная высота',h+' мм')+(t?row('Объём цилиндра',(Math.PI*d*d*h/4e9).toFixed(2)+' м³'):row('Высота ствола',h-s.nh+' мм')+row('Горловина','Ø '+s.neck+' × '+s.nh+' мм')))+
  '<hr><b>Спецификация</b><p class="muted" id="part">Нажмите на деталь модели</p><table><tr><th>На 1 ед.</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr>'+c.rows.map(r=>'<tr><td>'+r.label+', '+r.u+'</td><td>'+r.q+'</td><td>'+r.p+'</td><td>'+r.sum+'</td></tr>').join('')+'</table>'+(s.qty>1?row('За '+s.qty+' шт.',s.qty+' × '+rub(c.unit)):'')
  $('dims').textContent='Ø '+d+' мм　·　'+(t===2?s.len+' м':h+' мм')
- current=s;model(s)
+ if(t!==2)$('results').insertAdjacentHTML('beforeend','<div class="requestNote">'+workInfo(s)+'<br>'+questions(s)+'<br>Демо. Шов оценён по окружности или эллипсу без поправки на кривизну корпуса. Стенки корпуса и сварные швы проверяет конструктор.<button id="tech">Скачать лист изделия ↓</button></div>')
+ current=s;redrawPorts();if(!projection)model(s)
 }
 let paper=null,cal=null,docPDF=null,view=2,variants=[],savedThumb='',savedProfile='',activeProfile=[],savedName=''
 function switchView(n){
